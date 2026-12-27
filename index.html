@@ -343,9 +343,7 @@ function keluar(){
 }
 /* Nama yang pernah belajar di perangkat ini: cukup diketuk, tidak perlu mengetik ulang */
 function daftarNama(){
-  const nama = Object.keys(memori.siswa).map(k => memori.siswa[k].nama || k.slice(2).replace(/\b\w/g, c => c.toUpperCase()));
-  $('daftarNama').innerHTML = nama.length ? '<p class="font-extrabold mt-5 mb-2">Lanjutkan belajar (nilai tersimpan):</p><div class="flex flex-wrap gap-2">' +
-    nama.map(n => `<button type="button" class="tombol putih kecil" data-nama="${esc(n)}" onclick="lanjutkan(this.dataset.nama)">👤 ${esc(n)}</button>`).join('') + '</div>' : '';
+  $('daftarNama').innerHTML = '';
   let bisa = true;
   try{ localStorage.setItem('srl_tes','1'); localStorage.removeItem('srl_tes'); }catch(e){ bisa = false; }
   $('peringatan').classList.toggle('sembunyi', bisa);
