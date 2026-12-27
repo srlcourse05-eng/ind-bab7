@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayangi Bumi - S.R.L Course</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:Nunito,sans-serif;background:#F0FDF4;color:#064e3b}
+@media(min-width:1600px){html{font-size:20px}}
+.kartu{background:#fff;border-radius:1rem;box-shadow:0 8px 24px #0596691f;padding:1.25rem}
+.btn{border-radius:1rem;padding:.75rem 1.25rem;font-weight:900;transition:transform .2s}
+.btn:hover{transform:scale(1.02)}.btn:disabled{opacity:.45}
+.utama{background:#059669;color:#fff}.kuning{background:#FCD34D;color:#713f12}
+.flip{perspective:800px;min-height:9rem}
+.flip div{position:relative;height:100%;min-height:9rem;transform-style:preserve-3d;transition:.5s}
+.flip.on div{transform:rotateY(180deg)}
+.flip span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:.75rem;border-radius:1rem;backface-visibility:hidden;background:#CCFBF1;font-weight:700}
+.flip span+span{background:#FEF3C7;transform:rotateY(180deg)}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<header class="p-4 flex items-center gap-3">
+  <!-- GANTI "logo.png" dengan link atau Base64 logo Anda (wajib link/Base64 bila di GAS) -->
+  <img src="logo.png" alt="Logo S.R.L Course" class="h-12 w-12 object-contain" onerror="this.style.visibility='hidden'">
+  <b class="text-xl">S.R.L Course</b>
+  <button id="keluar" class="btn kuning ml-auto hidden">Ganti Siswa</button>
+</header>
+<main id="app" class="flex-1 w-full max-w-5xl mx-auto p-4"></main>
+<footer class="text-center p-4 font-bold">AHMAD SHOLEH, S.Pd.</footer>
+
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const acak=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let memori={};
+const ambil=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return memori[k]||null}};
+const simpan=(k,v)=>{memori[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ikon=()=>window.lucide&&lucide.createIcons();
+let nama=ambil('srl7_nama')||'';
+
+const bumi=`<svg viewBox="0 0 300 240" class="w-full max-h-80" role="img" aria-label="Anak-anak menyayangi bumi">
+<rect width="300" height="240" rx="24" fill="#BAE6FD"/><circle cx="255" cy="42" r="24" fill="#FCD34D"/>
+<path d="M0 185Q75 150 150 180T300 170V240H0Z" fill="#34D399"/>
+<circle cx="150" cy="105" r="62" fill="#38BDF8"/><path d="M105 70q30-25 50 0t-20 35q-35 5-30-35M165 115q35-10 35 15t-30 30q-20-20-5-45" fill="#10B981"/>
+<circle cx="130" cy="112" r="5"/><circle cx="170" cy="100" r="5"/><path d="M135 128q18 14 34-5" stroke="#064e3b" stroke-width="4" fill="none"/>
+<g fill="#FDBA74"><circle cx="55" cy="160" r="17"/><circle cx="245" cy="160" r="17"/></g>
+<path d="M36 215l8-37h22l8 37Z" fill="#F43F5E"/><path d="M226 215l8-37h22l8 37Z" fill="#8B5CF6"/>
+<path d="M100 215v-35" stroke="#92400E" stroke-width="7"/><circle cx="100" cy="175" r="17" fill="#059669"/>
+<rect x="185" y="185" width="28" height="34" rx="4" fill="#047857"/><text x="199" y="209" font-size="20" text-anchor="middle" fill="#fff">♻</text></svg>`;
+
+/* Tiap topik: 10 pasangan data "a|b", diuji dua arah = 20 soal */
+const T=[
+{j:'Sebab-Akibat Masalah Lingkungan',i:'git-branch',
+p:['Setelah hujan deras, selokan penuh sampah dan jalan tergenang. Apa yang membuat air tidak mengalir?','Sampah menyumbat aliran air. Sampah adalah SEBAB, genangan adalah AKIBAT. Kita akan belajar mencari hubungan keduanya.'],
+m:['Sebab adalah hal yang membuat sesuatu terjadi.','Akibat adalah hasil dari sebab tersebut.','Kata penanda: karena, sebab, sehingga, akibatnya.'],
+q1:a=>`Apa akibat dari: ${a}?`,q2:b=>`Apa penyebab dari: ${b}?`,
+d:`penebangan hutan secara liar|hutan gundul dan rawan longsor
+membuang sampah ke sungai|aliran sungai tersumbat lalu banjir
+asap kendaraan yang berlebihan|udara tercemar dan napas terasa sesak
+limbah pabrik dialirkan ke sungai|ikan-ikan di sungai mati
+membiarkan keran terus terbuka|air bersih terbuang percuma
+menyalakan lampu pada siang hari|energi listrik menjadi boros
+menanam bakau di tepi pantai|pantai terlindung dari abrasi
+mengolah daun kering menjadi kompos|tanah mendapat pupuk alami
+membuang plastik ke laut|penyu menelan plastik yang dikira makanan
+membuang baterai bekas ke kebun|tanah teracuni bahan kimia`},
+{j:'Membaca Sekilas (Skimming)',i:'eye',
+p:['Kamu hanya punya 1 menit untuk tahu isi sebuah artikel. Bagian mana yang kamu lihat dulu?','Judul, subjudul, gambar, serta kalimat awal dan akhir paragraf. Itulah teknik skimming.'],
+m:['Skimming adalah membaca cepat untuk menemukan gambaran umum.','Lihat judul, gambar, dan kata yang sering muncul.','Tidak perlu membaca setiap kata.'],
+q1:a=>`Baca sekilas: "${a}" Informasi umumnya adalah ...`,q2:b=>`Teks mana yang membahas ${b}?`,
+d:`Terumbu karang adalah rumah ikan. Kini banyak karang rusak.|kerusakan terumbu karang
+Bank sampah menerima botol dan kertas. Warga mendapat tabungan.|manfaat bank sampah
+Orang utan kehilangan rumah. Hutan tempat tinggalnya menyempit.|terancamnya habitat orang utan
+Matikan kipas bila tidak dipakai. Cabut pengisi daya setelah selesai.|cara menghemat listrik
+Daun dan sisa sayur ditimbun. Beberapa minggu kemudian menjadi pupuk.|pembuatan kompos
+Hujan lama tidak turun. Sumur warga mulai kering.|kekeringan di permukiman
+Pohon memberi oksigen. Pohon juga membuat udara teduh.|manfaat pohon
+Siswa membawa botol minum sendiri. Sampah gelas plastik berkurang.|upaya mengurangi sampah plastik
+Gunung mengeluarkan abu. Warga diminta memakai masker.|dampak abu gunung api
+Panel menangkap sinar matahari. Sinar itu diubah menjadi listrik.|energi surya`},
+{j:'Imbuhan pe-an',i:'puzzle',
+p:['"Kami tanam pohon" dan "penanaman pohon". Apa bedanya?','"Tanam" adalah tindakan dasar, sedangkan "penanaman" berarti proses menanam. Imbuhan pe-an mengubah makna kata.'],
+m:['pe-an biasanya bermakna proses atau hal melakukan sesuatu.','Bentuknya bisa pe-, pem-, pen-, peng-, atau per- (pelestarian, perusakan).','Huruf awal kadang luluh: tanam menjadi penanaman.'],
+q1:a=>`Bentuk kata "${a}" dengan imbuhan pe-an yang tepat adalah ...`,q2:b=>`Kata dasar dari "${b}" adalah ...`,
+d:`tanam|penanaman
+tebang|penebangan
+hijau|penghijauan
+cemar|pencemaran
+olah|pengolahan
+bersih|pembersihan
+buang|pembuangan
+hemat|penghematan
+rusak|perusakan
+lestari|pelestarian`},
+{j:'Kalimat Utama dan Ide Pokok',i:'target',
+p:['"Sampah plastik berbahaya. Plastik sulit terurai. Hewan bisa menelannya." Kalimat mana yang paling umum?','Kalimat pertama. Itu kalimat utama; dua lainnya kalimat penjelas. Ide pokoknya: bahaya sampah plastik.'],
+m:['Ide pokok adalah hal utama yang dibahas paragraf.','Kalimat utama memuat ide pokok, bisa di awal atau akhir.','Kalimat penjelas memberi rincian, alasan, atau contoh.'],
+q1:a=>`Kalimat penjelas "${a}" paling mendukung ide pokok ...`,q2:b=>`Kalimat penjelas yang tepat untuk ide pokok "${b}" adalah ...`,
+d:`Akar pohon menyerap air hujan ke dalam tanah.|pohon mencegah banjir
+Botol bekas dapat disulap menjadi pot bunga.|pemanfaatan barang bekas
+Asap knalpot membuat langit kota tampak kelabu.|pencemaran udara
+Air cucian sayur bisa dipakai menyiram tanaman.|cara menghemat air
+Lebah membantu bunga menjadi buah.|peran serangga bagi tanaman
+Es di kutub mencair karena suhu bumi naik.|dampak pemanasan global
+Bersepeda tidak mengeluarkan gas buang.|kendaraan ramah lingkungan
+Cacing membuat tanah menjadi gembur.|hewan penyubur tanah
+Sisa minyak di laut menempel pada bulu burung.|bahaya tumpahan minyak
+Setiap Jumat siswa menyapu halaman bersama.|kerja bakti di sekolah`},
+{j:'Ringkasan Teks Eksplanasi',i:'file-text',
+p:['Bisakah cerita 5 kalimat diubah menjadi 1 kalimat tanpa kehilangan isi penting?','Bisa. Ambil ide pokoknya, buang rincian dan contoh, lalu tulis dengan bahasamu sendiri.'],
+m:['Teks eksplanasi menjelaskan proses terjadinya sesuatu.','Ringkasan memuat ide pokok secara singkat dan urut.','Jangan menambah pendapat sendiri.'],
+q1:a=>`Ringkasan yang tepat untuk "${a}" adalah ...`,q2:b=>`Teks yang paling sesuai dengan ringkasan "${b}" adalah ...`,
+d:`Matahari memanaskan laut, air menguap menjadi awan, lalu turun sebagai hujan.|Hujan terjadi melalui penguapan air dan pembentukan awan.
+Hutan ditebang, tanah kehilangan akar penahan, lalu longsor saat hujan.|Penebangan hutan dapat menyebabkan longsor.
+Gas dari kendaraan dan pabrik menahan panas sehingga suhu bumi naik.|Gas buangan memicu pemanasan bumi.
+Ombak terus menghantam pantai tanpa pelindung sehingga daratan terkikis.|Abrasi terjadi karena ombak mengikis pantai.
+Sisa makanan diurai makhluk kecil hingga berubah menjadi pupuk.|Penguraian sisa makanan menghasilkan kompos.
+Pupuk berlebih hanyut ke danau, ganggang tumbuh pesat, lalu ikan kekurangan oksigen.|Kelebihan pupuk dapat mengancam ikan di danau.
+Daun menyerap karbon dioksida dan dengan cahaya membuat makanan serta oksigen.|Fotosintesis menghasilkan makanan dan oksigen.
+Sampah menumpuk di sungai, air tertahan, lalu meluap ke rumah warga.|Sampah di sungai menyebabkan banjir.
+Lahan dibakar, asap menyebar terbawa angin, dan warga sulit bernapas.|Pembakaran lahan menimbulkan asap yang mengganggu kesehatan.
+Kertas bekas direndam, dihancurkan, dicetak, lalu dijemur menjadi kertas baru.|Kertas bekas dapat didaur ulang.`},
+{j:'Kalimat Majemuk Bertingkat',i:'link',
+p:['"Sungai bersih." "Warga rajin merawatnya." Bagaimana menggabungkan keduanya?','"Sungai bersih karena warga rajin merawatnya." Ada induk kalimat dan anak kalimat.'],
+m:['Induk kalimat dapat berdiri sendiri.','Anak kalimat bergantung pada induk kalimat.','Hubungan sebab memakai "karena"; hubungan akibat memakai "sehingga".'],
+q1:a=>`Lengkapi: "Karena ${a}, ..."`,q2:b=>`Lengkapi: "... sehingga ${b}."`,
+d:`warga menanam banyak pohon|kampung terasa teduh
+kami memilah sampah|petugas mudah mendaur ulangnya
+hujan lama tidak turun|sawah menjadi retak
+got rutin dibersihkan|air mengalir lancar
+pemburu menangkap burung liar|jumlah burung di hutan berkurang
+Dina membawa tas kain|ia tidak memerlukan kantong plastik
+pabrik menyaring limbahnya|air sungai tetap jernih
+taman sekolah disiram setiap pagi|bunga-bunga tumbuh segar
+angin membawa asap tebal|jarak pandang menjadi pendek
+ayah memperbaiki pipa bocor|tagihan air menurun`},
+{j:'Teks Eksposisi',i:'layers',
+p:['Temanmu berkata, "Kita harus mengurangi plastik!" Apa yang membuatmu percaya?','Alasan dan fakta. Teks eksposisi menyampaikan pendapat yang didukung argumen.'],
+m:['Struktur: tesis, argumentasi, lalu penegasan ulang.','Fakta dapat dibuktikan; opini adalah pendapat.','Contoh tesis: Sekolah perlu mengurangi plastik sekali pakai.'],
+q1:a=>`Yang dimaksud "${a}" adalah ...`,q2:b=>`Istilah untuk "${b}" adalah ...`,
+d:`tesis|pendapat awal penulis tentang suatu masalah
+argumentasi|alasan dan bukti yang mendukung pendapat
+penegasan ulang|bagian akhir yang menguatkan kembali pendapat
+fakta|hal yang benar terjadi dan dapat dibuktikan
+opini|pandangan seseorang yang bisa berbeda dengan orang lain
+teks eksposisi|teks berisi pendapat yang dijelaskan dengan alasan
+topik|pokok masalah yang dibicarakan
+saran|usulan tindakan untuk mengatasi masalah
+konjungsi kausalitas|kata hubung sebab-akibat seperti karena dan sehingga
+judul|kepala tulisan yang menggambarkan isi`},
+{j:'Kampanye Cinta Bumi & Asesmen Sumatif',i:'megaphone',
+p:['Kamu diberi 1 menit untuk mengajak sekolah menjaga bumi. Apa yang akan kamu lakukan?','Pilih satu pesan jelas, beri alasan, ajak bertindak, dan sampaikan dengan percaya diri.'],
+m:['Kampanye yang baik: masalah, alasan, ajakan.','Saat presentasi, atur suara dan tatap pendengar.','3R: Reduce, Reuse, Recycle.'],
+q1:a=>`Arti "${a}" adalah ...`,q2:b=>`Istilah yang tepat untuk "${b}" adalah ...`,
+d:`reduce|mengurangi pemakaian barang penghasil sampah
+reuse|menggunakan kembali barang yang masih layak
+recycle|mengolah bekas pakai menjadi barang baru
+slogan|kalimat pendek yang mudah diingat untuk mengajak
+poster|media gambar dan tulisan yang ditempel untuk mengajak
+intonasi|naik turunnya nada saat berbicara
+artikulasi|kejelasan pengucapan kata
+kontak mata|menatap pendengar saat berbicara
+audiens|orang yang menyimak presentasi
+reboisasi|penanaman kembali hutan yang gundul`}
+];
+T.forEach(t=>t.d=t.d.split('\n').map(x=>x.split('|')));
+
+function soal(t){
+  return acak([0,1].flatMap(s=>t.d.map(p=>{
+    const benar=p[1-s];
+    return {q:(s?t.q2:t.q1)(p[s]),benar,
+      o:acak([benar,...acak(t.d.filter(x=>x!==p)).slice(0,3).map(x=>x[1-s])]),
+      why:`Pasangan yang tepat: "${p[0]}" dengan "${p[1]}".`};
+  })));
+}
+const nilai=()=>ambil('srl7_'+nama.toLowerCase())||{};
+
+function login(){
+  $('#keluar').classList.add('hidden');
+  app.innerHTML=`<div class="grid md:grid-cols-2 gap-6 items-center">${bumi}
+  <div class="kartu"><h1 class="text-3xl font-black">BAB 7: Sayangi Bumi</h1><p class="my-3">Buku Digital Bahasa Indonesia Kelas 5 SD</p>
+  <input id="nm" maxlength="30" placeholder="Nama Pengguna (Siswa)" class="w-full border-2 border-emerald-500 rounded-2xl p-3 mb-3">
+  <button id="mulai" class="btn utama w-full">Mulai Belajar</button></div></div>`;
+  const masuk=()=>{const v=$('#nm').value.trim();
+    if(!v)return window.Swal?Swal.fire({title:'Isi namamu dulu, ya!',icon:'info',heightAuto:false}):$('#nm').focus();
+    nama=v;simpan('srl7_nama',v);beranda()};
+  $('#mulai').onclick=masuk;$('#nm').onkeydown=e=>{if(e.key==='Enter')masuk()};
+}
+$('#keluar').onclick=()=>{nama='';simpan('srl7_nama','');login()};
+
+function beranda(){
+  const n=nilai();$('#keluar').classList.remove('hidden');
+  app.innerHTML=`<h1 class="text-3xl font-black">Halo, ${esc(nama)}! 🌱</h1>
+  <p class="mb-4">Topik selesai: ${Object.keys(n).length} dari 8</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${T.map((t,i)=>`<button class="kartu btn text-left" data-t="${i}">
+  <i data-lucide="${t.i}" class="w-10 h-10 text-emerald-600"></i><p class="my-2">${i+1}. ${t.j}</p>
+  <small class="text-sky-700">${n[i]===undefined?'Belum dikerjakan':'Nilai tertinggi: '+n[i]}</small></button>`).join('')}</div>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>topik(+b.dataset.t));ikon();scrollTo(0,0);
+}
+
+function topik(i){
+  const t=T[i];let buka=0;
+  app.innerHTML=`<button id="back" class="btn kuning mb-3">← Kembali ke Daftar Topik</button>
+  <h2 class="text-2xl font-black mb-3">${i+1}. ${t.j}</h2>
+  <div class="grid grid-cols-3 gap-2 mb-4">${['Pengetahuan Awal','Materi','Kuis'].map((x,k)=>`<button class="btn tab" data-k="${k}">${k+1}. ${x}</button>`).join('')}</div>
+  <div id="isi"></div>`;
+  const tab=k=>{
+    buka=Math.max(buka,k);
+    app.querySelectorAll('.tab').forEach((b,x)=>{b.disabled=x>buka;b.className='btn tab '+(x===k?'utama':'bg-white')});
+    const isi=$('#isi');
+    if(k===0){
+      isi.innerHTML=`<div class="kartu"><i data-lucide="lightbulb" class="w-10 h-10 text-amber-500"></i><p class="text-xl my-3">${t.p[0]}</p>
+      <textarea class="w-full border rounded-2xl p-3" placeholder="Tulis dugaanmu..."></textarea>
+      <button id="lihat" class="btn kuning mt-3">Lihat Pembahasan</button>
+      <div id="bahas" class="hidden mt-3 p-4 rounded-2xl bg-emerald-100">${t.p[1]}<br><button id="lanjut" class="btn utama mt-3">Lanjut ke Materi</button></div></div>`;
+      $('#lihat').onclick=()=>$('#bahas').classList.remove('hidden');$('#lanjut').onclick=()=>tab(1);
+    }else if(k===1){
+      isi.innerHTML=`<div class="kartu"><div class="grid md:grid-cols-2 gap-4 items-center">${bumi}<div>${t.m.map((m,x)=>`<details class="bg-sky-50 rounded-2xl p-4 mb-2" ${x?'':'open'}><summary class="font-black cursor-pointer">🌿 Kunci ${x+1} (klik)</summary><p class="mt-2">${m}</p></details>`).join('')}</div></div>
+      <h3 class="font-black my-3">Contoh nyata: ketuk kartu untuk membaliknya</h3>
+      <div class="grid sm:grid-cols-3 gap-3">${t.d.slice(0,3).map(p=>`<button class="flip"><div><span>${p[0]}</span><span>${p[1]}</span></div></button>`).join('')}</div>
+      <button id="kuis" class="btn utama mt-4">Mulai Kuis 20 Soal</button></div>`;
+      isi.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+      $('#kuis').onclick=()=>tab(2);
+    }else kuis(i);
+    ikon();
+  };
+  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(+b.dataset.k));
+  $('#back').onclick=beranda;tab(0);scrollTo(0,0);
+}
+
+function kuis(i){
+  const S=soal(T[i]);let no=0,benar=0;
+  const tampil=()=>{
+    const s=S[no],isi=$('#isi');
+    isi.innerHTML=`<div class="kartu"><p class="font-bold">Soal ${no+1} dari 20</p>
+    <div class="h-3 bg-emerald-100 rounded-full my-2"><div class="h-3 bg-emerald-500 rounded-full" style="width:${(no+1)*5}%"></div></div>
+    <p class="text-xl font-black my-3">${s.q}</p>
+    <div class="grid gap-2">${s.o.map((o,x)=>`<button class="btn opsi border-2 border-emerald-200 text-left" data-x="${x}">${'ABCD'[x]}. ${o}</button>`).join('')}</div>
+    <div id="fb" class="mt-3" aria-live="polite"></div></div>`;
+    const ops=isi.querySelectorAll('.opsi');
+    ops.forEach(b=>b.onclick=()=>{
+      const ok=s.o[b.dataset.x]===s.benar;if(ok)benar++;
+      ops.forEach(x=>{x.onclick=null;if(s.o[x.dataset.x]===s.benar)x.classList.add('bg-green-200')});
+      if(!ok)b.classList.add('bg-red-200');
+      $('#fb').innerHTML=`<p class="p-4 rounded-2xl ${ok?'bg-green-100':'bg-red-100'}"><b>${ok?'✅ Benar!':'❌ Belum tepat.'}</b> ${s.why}</p>
+      <button id="next" class="btn utama mt-3">${no<19?'Soal Berikutnya':'Lihat Hasil'}</button>`;
+      $('#next').onclick=()=>{++no<20?tampil():hasil()};
+    });
+  };
+  const hasil=()=>{
+    const skor=benar*5,n=nilai();n[i]=Math.max(skor,n[i]||0);simpan('srl7_'+nama.toLowerCase(),n);
+    $('#isi').innerHTML=`<div class="kartu text-center"><p class="text-6xl font-black text-emerald-600">${skor}</p>
+    <p class="my-3">Benar: ${benar} · Salah: ${20-benar}<br>Nilai tertinggi: ${n[i]}</p>
+    <button id="ulang" class="btn kuning">Ulangi Kuis</button> <button id="daftar" class="btn utama">Kembali ke Daftar Topik</button></div>`;
+    $('#ulang').onclick=()=>kuis(i);$('#daftar').onclick=beranda;
+    if(skor>=75&&window.confetti)confetti({particleCount:180,spread:90});
+    if(window.Swal)Swal.fire({title:skor>=75?'Hebat!':'Ayo coba lagi!',text:'Nilaimu '+skor,icon:skor>=75?'success':'info',heightAuto:false});
+  };
+  tampil();
+}
+nama?beranda():login();
+</script>
+</body>
+</html>
