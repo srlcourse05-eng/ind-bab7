@@ -3,47 +3,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sayangi Bumi - S.R.L Course</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+<title>Buku Digital Bahasa Indonesia Kelas 5 - Sayangi Bumi | S.R.L Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:Nunito,sans-serif;background:#F0FDF4;color:#064e3b}
-@media(min-width:1600px){html{font-size:20px}}
-.kartu{background:#fff;border-radius:1rem;box-shadow:0 8px 24px #0596691f;padding:1.25rem}
-.btn{border-radius:1rem;padding:.75rem 1.25rem;font-weight:900;transition:transform .2s}
-.btn:hover{transform:scale(1.02)}.btn:disabled{opacity:.45}
-.utama{background:#059669;color:#fff}.kuning{background:#FCD34D;color:#713f12}
-.flip{perspective:800px;min-height:9rem}
-.flip div{position:relative;height:100%;min-height:9rem;transform-style:preserve-3d;transition:.5s}
-.flip.on div{transform:rotateY(180deg)}
-.flip span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:.75rem;border-radius:1rem;backface-visibility:hidden;background:#CCFBF1;font-weight:700}
-.flip span+span{background:#FEF3C7;transform:rotateY(180deg)}
+  /* ukuran huruf mengikuti lebar layar: HP, PC, hingga IFP */
+  html{font-size:clamp(15px, 12px + 0.4vw, 27px)}
+  body{font-family:Nunito,system-ui,sans-serif;background:#F8FAFC;color:#0f172a;min-height:100vh}
+  .sembunyi{display:none!important}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,.ruang:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+  [data-lucide],svg.lucide{width:1.4em;height:1.4em;flex:none}
+  .kartu{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1.25rem;box-shadow:0 8px 24px -14px rgba(15,23,42,.3)}
+  .tombol{border-radius:.85rem;padding:.75rem 1.25rem;font-weight:800;border:2px solid transparent;min-height:3rem;transition:transform .15s,filter .15s}
+  .tombol:hover{transform:scale(1.02);filter:brightness(1.05)}
+  .tombol.kecil{min-height:2.5rem;padding:.35rem .8rem}
+  .toska{background:#0f766e;color:#fff}.merah{background:#c8323c;color:#fff}.putih{background:#fff;color:#0f766e;border-color:#0f766e}
+  .masukan{display:block;width:100%;border:2px solid #cbd5e1;border-radius:.75rem;padding:.7rem .9rem;background:#fff;font-weight:600}
+  .judul-bagian{display:flex;align-items:center;gap:.5rem;font-size:1.25rem;font-weight:900;margin-bottom:.75rem;color:#115e59}
+  .sapaan{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;color:#fff;border-radius:1.25rem;padding:1.5rem;background:linear-gradient(120deg,#0f766e,#1d4ed8);border-bottom:8px solid #e5484d}
+  .statistik{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;flex:1 1 18rem}
+  .statistik div{background:#fff;color:#0f172a;border-radius:.9rem;padding:.6rem 1rem;text-align:center}
+  .statistik b{display:block;font-size:1.6rem;font-weight:900}.statistik span{font-size:.8rem;font-weight:700}
+  .baris-rekap{display:flex;justify-content:space-between;align-items:center;gap:.75rem;text-align:left;padding:.6rem .8rem;border-radius:.75rem;background:#f1f5f9;font-weight:700;font-size:.9rem}
+  .baris-rekap:hover{background:#ccfbf1}
+  .lencana{border-radius:99px;padding:.1rem .7rem;font-weight:900;white-space:nowrap}
+  .lencana.hijau{background:#bbf7d0;color:#14532d}.lencana.kuning{background:#fde68a;color:#78350f}.lencana.abu{background:#e2e8f0;color:#475569}
+  .kartu-topik{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;text-align:left;transition:transform .2s}
+  .kartu-topik:hover{transform:scale(1.03);border-color:#14b8a6}
+  .bulat{display:inline-flex;align-items:center;justify-content:center;width:3.25rem;height:3.25rem;border-radius:1rem;flex:none}
+  .bulat.besar{width:4.25rem;height:4.25rem;font-size:1.3rem}
+  .angka{display:inline-flex;width:2.25rem;height:2.25rem;border-radius:99px;align-items:center;justify-content:center;font-weight:900}
+  .warna0{background:#ccfbf1;color:#0f766e}.warna1{background:#dbeafe;color:#1d4ed8}.warna2{background:#fee2e2;color:#b91c1c}.warna3{background:#fef3c7;color:#92400e}
+  .kepala-topik{display:flex;gap:1rem;align-items:center}
+  .stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .stepper button{display:flex;gap:.5rem;align-items:center;justify-content:center;flex-wrap:wrap;background:#fff;border:2px solid #cbd5e1;border-radius:.9rem;padding:.6rem .35rem;font-weight:800;font-size:.9rem;line-height:1.2}
+  .stepper button.aktif{background:#0f766e;border-color:#0f766e;color:#fff}
+  .nomor{display:inline-flex;width:1.6rem;height:1.6rem;border-radius:99px;background:#e2e8f0;color:#0f172a;align-items:center;justify-content:center;flex:none}
+  .kasus{border-left:8px solid #e5484d}
+  .sorot{background:#ecfeff;border:2px dashed #14b8a6;border-radius:.9rem;padding:.85rem 1rem;font-weight:700}
+  .sorot.besar{display:flex;gap:.75rem;align-items:center;background:#fffbeb;border-color:#f59e0b;font-size:1.15rem}
+  .jelajah{flex:1;display:flex;flex-direction:column;gap:.5rem}
+  .jelajah:not(.kata):not(.peta) .bagian{flex:1}
+  .jelajah .bagian{background:#fff;border:2px solid #cbd5e1;border-radius:.75rem;padding:.7rem 1rem;font-weight:700;text-align:left;transition:transform .15s}
+  .jelajah .bagian:hover{transform:scale(1.01);border-color:#0f766e}
+  .jelajah .bagian.dipilih{background:#ccfbf1;border-color:#0f766e}
+  .jelajah.kata{flex-direction:row;flex-wrap:wrap;font-size:1.3rem;align-content:stretch}
+  .jelajah.kata .bagian{flex:1 1 auto;text-align:center}
+  .jelajah.papan{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+  .jelajah.papan .bagian{background:#fef3c7;border-color:#b45309;text-align:center;min-height:5rem}
+  .jelajah.brosur{border:4px solid #1d4ed8;border-radius:1rem;padding:.75rem;background:#eff6ff;text-align:center}
+  .jelajah.brosur .bagian,.jelajah.surat .bagian:first-child{text-align:center}
+  .jelajah.surat{background:#fffdf5;border:1px solid #d6d3d1;padding:1rem;border-radius:.5rem}
+  .jelajah.peta{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .peta-svg{width:100%;height:auto}
+  .jelajah.peta .bagian{flex:1 1 10rem;text-align:center}
+  .ruang{cursor:pointer}.ruang:hover rect{stroke:#0f766e;stroke-width:5}
+  .lembar{background:#fffdf5;border:2px solid #d6d3d1;border-radius:.75rem;padding:1.25rem;display:flex;flex-direction:column;gap:.6rem;overflow-wrap:anywhere}
+  .label-koleksi{border:6px double #b45309;text-align:center;justify-content:center}
+  .cek{display:flex;gap:.75rem;align-items:center;background:#f1f5f9;border-radius:.75rem;padding:.75rem;font-weight:700;cursor:pointer}
+  .cek input{width:1.35rem;height:1.35rem;accent-color:#0f766e;flex:none}
+  .cek input:checked+span{text-decoration:line-through;color:#0f766e}
+  /* kartu berjajar dan selalu mengisi penuh satu baris */
+  .susun{display:flex;flex-wrap:wrap;gap:1rem;align-items:stretch}
+  .susun>*{flex:1 1 min(100%,29rem);min-width:0;margin:0!important;display:flex;flex-direction:column}
+  .susun.tiga>*{flex-basis:min(100%,17rem)}
+  .tujuan{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+  .tujuan span{flex:1 1 14rem;background:#dbeafe;color:#1e3a8a;border-radius:.75rem;padding:.55rem .9rem;font-weight:800;text-align:center}
+  .gulung{flex:1;display:flex;overflow-x:auto}
+  .tabel{width:100%;border-collapse:collapse;font-size:.95rem}
+  .tabel th{background:#0f766e;color:#fff;text-align:left;padding:.6rem}
+  .tabel td{border-bottom:1px solid #e2e8f0;padding:.55rem .6rem;font-weight:600;vertical-align:middle}
+  .tabel tbody tr:nth-child(even){background:#f0fdfa}
+  .langkah{flex:1;display:flex;flex-direction:column;gap:.5rem}
+  .langkah li{flex:1;display:flex;gap:.75rem;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.8rem;padding:.6rem .8rem;font-weight:700}
+  .langkah .angka{flex:none}
+  .galeri{flex:1;display:flex;flex-wrap:wrap;gap:.6rem}
+  .ubin{flex:1 1 9.5rem;border-radius:.9rem;padding:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3rem}
+  .ubin svg.lucide{width:2.4rem;height:2.4rem}
+  .ubin span{color:#1e293b;font-size:.9rem;font-weight:600}
+  .bacaan{flex:1;justify-content:space-evenly;line-height:1.7}
+  .lipat{flex:1;display:flex;flex-direction:column;gap:.5rem}
+  .lipat details{flex:1;border:2px solid #cbd5e1;border-radius:.8rem;padding:.75rem 1rem;font-weight:700}
+  .lipat summary{cursor:pointer}
+  .lipat details[open]{background:#ecfeff;border-color:#14b8a6}
+  .lipat p{margin-top:.4rem;color:#115e59}
+  #arena{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tengah{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+  .papan-soal{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:7rem;margin:.75rem 0;padding:1rem;border-radius:1rem;background:#fffbeb;border:2px solid #fcd34d;font-size:1.3rem;font-weight:900}
+  .pilihan{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+  .deret-balik{flex:1;display:flex;flex-wrap:wrap;gap:.75rem}
+  .deret-balik .balik{flex:1 1 12rem;width:auto}
+  .denah-svg{width:100%;flex:1;min-height:14rem}
+  /* surat */
+  .surat-dua>:first-child{flex:3 1 min(100%,32rem)}
+  .surat-dua>:last-child{flex:2 1 min(100%,22rem)}
+  .surat{container-type:inline-size;background:#fffefa;border:1px solid #d6d3d1;border-radius:.5rem;padding:clamp(.6rem,3%,2rem);box-shadow:0 10px 24px -16px rgba(15,23,42,.4);font-family:"Times New Roman",Tinos,serif;line-height:1.45;font-size:1.05rem;display:flex;flex-direction:column;gap:.45rem}
+  .surat .blok{display:flex;flex-direction:column;text-align:left;font:inherit;padding:.3rem .5rem;border:2px solid transparent;border-radius:.5rem;overflow-wrap:anywhere}
+  .surat .blok:hover{border-color:#14b8a6}.surat .blok.dipilih{background:#ccfbf1;border-color:#0f766e}
+  .surat .kop{display:flex;flex-direction:column;align-items:center;text-align:center;border-bottom:5px double #111;border-radius:0;padding-bottom:.6rem}
+  .kop-besar{font-weight:700;font-size:1.08em}.kop-sekolah{font-weight:700;font-size:1.3em}.kop-kecil{font-size:.85em}
+  .rinci{display:grid;grid-template-columns:max-content max-content 1fr;column-gap:.5rem;row-gap:.15rem;width:100%}
+  .blok .paragraf{display:block;text-align:justify}
+  .paragraf+.rinci{margin-top:.4rem;padding-left:1.25rem}
+  .surat .pengesahan{align-self:flex-end;min-width:min(100%,16rem)}
+  .ttd{padding:1rem 0;color:#57534e;font-style:italic}
+  .surat.pribadi{flex:1;justify-content:space-between;font-family:Nunito,sans-serif;font-weight:600;font-size:1rem}
+  .kanan{text-align:right}
+  .surat-dua .gulung{flex:none}
+  .surat.pribadi{font-size:1.1rem;line-height:1.7}
+  @container (max-width:30rem){.blok .paragraf{text-align:left}.paragraf+.rinci{padding-left:0}.rinci{font-size:.92em}}
+  .balik{perspective:1000px;display:block;width:100%}
+  .dalam{display:grid;transform-style:preserve-3d;transition:transform .5s;height:100%}
+  .depan,.belakang{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1rem;padding:1rem;min-height:9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;font-weight:800;text-align:center}
+  .depan{background:#dbeafe;border:2px solid #60a5fa}
+  .depan small{font-weight:600;color:#1e40af}
+  .belakang{background:#dcfce7;border:2px solid #22c55e;transform:rotateY(180deg)}
+  .balik.terbuka .dalam{transform:rotateY(180deg)}
+  .bar{height:.75rem;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:.5rem}
+  .bar div{height:100%;background:linear-gradient(90deg,#14b8a6,#2563eb);transition:width .3s}
+  .opsi{display:flex;gap:.75rem;align-items:center;text-align:left;border:2px solid #cbd5e1;border-radius:1rem;padding:.85rem 1rem;background:#fff;font-weight:700;min-height:3.75rem;transition:transform .15s}
+  .opsi:not(:disabled):hover{transform:scale(1.02);border-color:#0f766e;background:#f0fdfa}
+  .opsi:disabled{cursor:default}
+  .huruf{display:inline-flex;width:2.2rem;height:2.2rem;border-radius:.6rem;background:#e2e8f0;align-items:center;justify-content:center;font-weight:900;flex:none}
+  .opsi.benar{background:#dcfce7;border-color:#16a34a}.opsi.benar .huruf{background:#16a34a;color:#fff}
+  .opsi.salah{background:#fee2e2;border-color:#dc2626}.opsi.salah .huruf{background:#dc2626;color:#fff}
+  .opsi.redup{opacity:.55}
+  .umpan{margin-top:1rem;border-radius:.9rem;padding:1rem;border-left:8px solid}
+  .umpan.benar{background:#f0fdf4;border-color:#16a34a}.umpan.salah{background:#fef2f2;border-color:#dc2626}
+  .skor{width:10rem;height:10rem;margin:1rem auto;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;font-weight:900;background:#fef3c7;border:10px solid #f59e0b}
+  .skor.lulus{background:#dcfce7;border-color:#16a34a}
+  .logo{height:4rem;width:auto}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
-<header class="p-4 flex items-center gap-3">
-  <!-- GANTI "logo.png" dengan link atau Base64 logo Anda (wajib link/Base64 bila di GAS) -->
-  <img src="logo.png" alt="Logo S.R.L Course" class="h-12 w-12 object-contain" onerror="this.style.visibility='hidden'">
-  <b class="text-xl">S.R.L Course</b>
-  <button id="keluar" class="btn kuning ml-auto hidden">Ganti Siswa</button>
-</header>
-<main id="app" class="flex-1 w-full max-w-5xl mx-auto p-4"></main>
-<footer class="text-center p-4 font-bold">AHMAD SHOLEH, S.Pd.</footer>
+<body>
 
-<script>
-const $=s=>document.querySelector(s), app=$('#app');
-const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const acak=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let memori={};
-const ambil=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return memori[k]||null}};
-const simpan=(k,v)=>{memori[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const ikon=()=>window.lucide&&lucide.createIcons();
-let nama=ambil('srl7_nama')||'';
+<!-- ===================== HALAMAN LOGIN ===================== -->
+<div id="halLogin" class="min-h-screen flex flex-col">
+  <header class="flex items-center gap-3 p-4">
+    <!-- LOGO S.R.L COURSE: sudah ditanam (Base64). Untuk mengganti, ubah isi src="..." di bawah
+         menjadi "logo.png" atau link logo baru. Logo di bagian atas aplikasi ikut berubah. -->
+    <img id="logoLogin" class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbgAAAEUCAMAAABuytMUAAABIFBMVEWenaOVodinp6daWlpXX6Pf1t2WlpZoZWXcICoqKiopUK9tbW3poKNWbNfgXGKZmJgwTNhzi9SsxuYfGhnKysoTod7a2tpfwunPz89CPDslJX3cO0Rtg7gPLNkXJpDkeoLsvMKAe3tEQD55eXnYwLyEf4CDgH4oKCg8QzxEP0RVVaqAeH6/v3+BgX+/v8D/v7/Bv78AAAD8/f0CounmISoaRLEhO+0cQcccPNMAnOYxMosyKikgPdwYR53o5+snKIT///8QOq8DAgLY19ckQ9Jux+rN6fV+fn7Hx8wpq+NNueYbN+eR1e7mGiTQ1+y04/M3suasuNapqam+vr7Z8virte4VLfALPJYkHBzjFB24t7c5NDPHx8dMZsyl3PBMR0dEald4AAAAYHRSTlPw/p4i/+5o//8i/1n///8f///+/6r/c/8O/////////////4b///9LIjQDVwRoqASpAP7///////////////z/Av//9////wP4////////////AwT////////8/9D///8Bk0lmAAA4NklEQVR42u2dC0MaybaoCxGIKBMemsSZzGvvfc6573vBqDCaHkjzaF+giIkBlf//L+6qd1V3V3c1III7dc6eGKLY9Ner1nsVqr7G1WtWsw+u63obW9XbV/kJq+hVcqtWN2p0udvV5g9w68Ntt8aXk32d5NBr5LaFasraqDZ7P8Ct/rqtpjNU1nZ2OLlq7we4VV8fqtsewZX55c2bnyi53Wp1+APcai8wJ13K7c3Vp0+cHNp6dTKHXh03h6Dawdw+fbr6if41k66+/QFuld035gbsvPlE19VPmdfpFrwmcGnhvu1ccW6fvr9hpsorI/eKwA0Ft5+4vBF2b3Zeo0OHXpP79kAJ/fT906cQcq/LLUCvyH3zQrnBUsilf4BbOW7MDfjl+6crP7nv3C14PTKHXo3bTbn98SZAjZKjbsFD+rVkC9Drc98M5IRb8OEHuNXhJty3UGqE3JvX5dCh15R923nzybxemVuAXhE34r5dxZLDeZ4f4FbB7WbZt6AbEOEW9H6Ae2k3wOB2h5P76dU4dOi1uG823KRbsP4yh16H+5Z5Y8VNcejWvfwLvabsm83iGTpvzTN0aL2LJ2tJuQG5X16FQ4deu/sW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" alt="Logo S.R.L Course">
+    <span class="text-2xl font-black text-blue-800">S.R.L Course</span>
+  </header>
 
-const bumi=`<svg viewBox="0 0 300 240" class="w-full max-h-80" role="img" aria-label="Anak-anak menyayangi bumi">
+  <main class="flex-1 w-full mx-auto px-4 lg:px-8 pb-6 grid gap-6 items-center lg:grid-cols-5">
+    <div class="lg:col-span-3 order-2 lg:order-1">
+      <svg viewBox="0 0 300 240" class="w-full h-auto max-h-[78vh]" role="img" aria-label="Anak-anak menyayangi bumi">
 <rect width="300" height="240" rx="24" fill="#BAE6FD"/><circle cx="255" cy="42" r="24" fill="#FCD34D"/>
 <path d="M0 185Q75 150 150 180T300 170V240H0Z" fill="#34D399"/>
 <circle cx="150" cy="105" r="62" fill="#38BDF8"/><path d="M105 70q30-25 50 0t-20 35q-35 5-30-35M165 115q35-10 35 15t-30 30q-20-20-5-45" fill="#10B981"/>
@@ -51,9 +161,41 @@ const bumi=`<svg viewBox="0 0 300 240" class="w-full max-h-80" role="img" aria-l
 <g fill="#FDBA74"><circle cx="55" cy="160" r="17"/><circle cx="245" cy="160" r="17"/></g>
 <path d="M36 215l8-37h22l8 37Z" fill="#F43F5E"/><path d="M226 215l8-37h22l8 37Z" fill="#8B5CF6"/>
 <path d="M100 215v-35" stroke="#92400E" stroke-width="7"/><circle cx="100" cy="175" r="17" fill="#059669"/>
-<rect x="185" y="185" width="28" height="34" rx="4" fill="#047857"/><text x="199" y="209" font-size="20" text-anchor="middle" fill="#fff">♻</text></svg>`;
+<rect x="185" y="185" width="28" height="34" rx="4" fill="#047857"/><text x="199" y="209" font-size="20" text-anchor="middle" fill="#fff">♻</text></svg>
+    </div>
+    <div class="lg:col-span-2 order-1 lg:order-2 kartu lg:self-stretch flex flex-col justify-center" style="border-top:8px solid #e5484d">
+      <p class="font-extrabold text-teal-700">Bahasa Indonesia • Kelas 5 SD</p>
+      <h1 class="text-3xl md:text-4xl font-black leading-tight mt-1">Bab 7<br><span class="text-red-600">Sayangi Bumi</span></h1>
+      <p class="mt-2 text-slate-600">Buku Digital Interaktif: 8 topik, materi seru, dan kuis.</p>
+      <label for="inputNama" class="block font-extrabold mt-5 mb-2">Nama Pengguna (Siswa)</label>
+      <input id="inputNama" class="masukan text-lg" maxlength="30" autocomplete="off" placeholder="Tulis nama lengkapmu">
+      <button type="button" class="tombol merah w-full mt-4 text-lg" onclick="masuk()">Mulai Belajar 🚀</button>
+      <div id="daftarNama"></div>
+      <p id="peringatan" class="sorot mt-3 sembunyi">⚠️ Browser ini tidak bisa menyimpan nilai. Buka dengan Chrome biasa (bukan mode penyamaran).</p>
+    </div>
+  </main>
 
-/* Tiap topik: 10 pasangan data "a|b", diuji dua arah = 20 soal */
+  <footer class="text-center py-4 bg-teal-800 text-white font-bold">Dibuat oleh: AHMAD SHOLEH, S.Pd.</footer>
+</div>
+
+<!-- ===================== HALAMAN APLIKASI ===================== -->
+<div id="halAplikasi" class="sembunyi min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 bg-white border-b-4 border-red-500 shadow-sm">
+    <div class="w-full flex flex-wrap items-center gap-2 px-3 py-2">
+      <img id="logoAtas" class="h-11 w-auto" alt="Logo S.R.L Course">
+      <span class="font-black text-blue-800">S.R.L Course</span>
+      <span id="namaAtas" class="ml-auto font-extrabold truncate max-w-[9rem] sm:max-w-xs"></span>
+      <span class="basis-full sm:hidden"></span>
+      <button type="button" class="tombol putih text-sm kecil flex-1 sm:flex-none" onclick="keluar()">Ganti Siswa</button>
+      <button type="button" id="tombolKembali" class="tombol toska text-sm kecil flex-[2] sm:flex-none sembunyi" onclick="keBeranda()">← Kembali ke Daftar Topik</button>
+    </div>
+  </header>
+  <main id="isi" class="flex-1 w-full p-4 lg:px-8 space-y-5"></main>
+  <footer class="text-center py-4 bg-teal-800 text-white font-bold">Dibuat oleh: AHMAD SHOLEH, S.Pd.</footer>
+</div>
+
+<script>
+/* BANK SOAL. Format: [pertanyaan, jawaban BENAR, salah 1, salah 2, salah 3, penjelasan]. Urutan pilihan diacak otomatis. */
 const T=[
 {j:'Sebab-Akibat Masalah Lingkungan',i:'git-branch',
 p:['Setelah hujan deras, selokan penuh sampah dan jalan tergenang. Apa yang membuat air tidak mengalir?','Sampah menyumbat aliran air. Sampah adalah SEBAB, genangan adalah AKIBAT. Kita akan belajar mencari hubungan keduanya.'],
@@ -170,100 +312,396 @@ reboisasi|penanaman kembali hutan yang gundul`}
 ];
 T.forEach(t=>t.d=t.d.split('\n').map(x=>x.split('|')));
 
-function soal(t){
-  return acak([0,1].flatMap(s=>t.d.map(p=>{
-    const benar=p[1-s];
-    return {q:(s?t.q2:t.q1)(p[s]),benar,
-      o:acak([benar,...acak(t.d.filter(x=>x!==p)).slice(0,3).map(x=>x[1-s])]),
-      why:`Pasangan yang tepat: "${p[0]}" dengan "${p[1]}".`};
-  })));
-}
-const nilai=()=>ambil('srl7_'+nama.toLowerCase())||{};
-
-function login(){
-  $('#keluar').classList.add('hidden');
-  app.innerHTML=`<div class="grid md:grid-cols-2 gap-6 items-center">${bumi}
-  <div class="kartu"><h1 class="text-3xl font-black">BAB 7: Sayangi Bumi</h1><p class="my-3">Buku Digital Bahasa Indonesia Kelas 5 SD</p>
-  <input id="nm" maxlength="30" placeholder="Nama Pengguna (Siswa)" class="w-full border-2 border-emerald-500 rounded-2xl p-3 mb-3">
-  <button id="mulai" class="btn utama w-full">Mulai Belajar</button></div></div>`;
-  const masuk=()=>{const v=$('#nm').value.trim();
-    if(!v)return window.Swal?Swal.fire({title:'Isi namamu dulu, ya!',icon:'info',heightAuto:false}):$('#nm').focus();
-    nama=v;simpan('srl7_nama',v);beranda()};
-  $('#mulai').onclick=masuk;$('#nm').onkeydown=e=>{if(e.key==='Enter')masuk()};
-}
-$('#keluar').onclick=()=>{nama='';simpan('srl7_nama','');login()};
-
-function beranda(){
-  const n=nilai();$('#keluar').classList.remove('hidden');
-  app.innerHTML=`<h1 class="text-3xl font-black">Halo, ${esc(nama)}! 🌱</h1>
-  <p class="mb-4">Topik selesai: ${Object.keys(n).length} dari 8</p>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${T.map((t,i)=>`<button class="kartu btn text-left" data-t="${i}">
-  <i data-lucide="${t.i}" class="w-10 h-10 text-emerald-600"></i><p class="my-2">${i+1}. ${t.j}</p>
-  <small class="text-sky-700">${n[i]===undefined?'Belum dikerjakan':'Nilai tertinggi: '+n[i]}</small></button>`).join('')}</div>`;
-  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>topik(+b.dataset.t));ikon();scrollTo(0,0);
+const BANK=T.map(t=>[0,1].flatMap(s=>t.d.map((p,i)=>[(s?t.q2:t.q1)(p[s]),p[1-s],...[1,4,7].map(k=>t.d[(i+k)%10][1-s]),`Pasangan yang tepat: ${p[0]} → ${p[1]}.`])));
+const MATERI=[{"tujuan":["Memahami konsep","Membedah contoh","Berlatih menerapkannya"],"blok":[["tabel","Contoh Nyata","table",["Sebab|Akibat|Solusi"],[["Sampah di sungai","Banjir","Buang di tempat sampah"],["Keran bocor","Air terbuang","Perbaiki keran"],["Asap kendaraan","Udara kotor","Jalan kaki atau bersepeda"]]],["langkah","Langkah-Langkah","list-ordered",["Baca teks sampai selesai.","Temukan masalahnya.","Tanyakan mengapa.","Temukan dampaknya.","Usulkan solusi."]],["contoh","Teks Bacaan","book-open",["Kemarau tahun ini panjang dan pohon di bukit sudah banyak ditebang.","Akibatnya, tanah sulit menyimpan air sehingga sumur warga cepat kering."],"Penanda akibat: akibatnya, sehingga."],["lipat","Pelajari Lebih Dalam","help-circle",[["Penanda sebab","karena, sebab, disebabkan oleh"],["Penanda akibat","sehingga, akibatnya, maka"]]]],"main":{"judul":"Pilih yang Tepat","pilihan":["Sebab","Akibat"],"soal":[["Ikan di sungai mati",1],["Pabrik membuang limbah",0],["Udara terasa sesak",1],["Warga membakar sampah",0]]}},{"tujuan":["Memahami konsep","Membedah contoh","Berlatih menerapkannya"],"blok":[["tabel","Contoh Nyata","table",["Bagian|Yang dicari"],[["Judul","Topik"],["Gambar","Petunjuk isi"],["Awal paragraf","Gagasan utama"],["Akhir paragraf","Simpulan"]]],["langkah","Langkah-Langkah","list-ordered",["Baca judul.","Amati gambar.","Baca kalimat pertama tiap paragraf.","Cari kata yang berulang.","Sebutkan isi umum dalam satu kalimat."]],["contoh","Teks Bacaan","book-open",["Terumbu karang adalah rumah banyak ikan. Sayangnya, banyak karang rusak karena sampah dan jangkar kapal.","Kita perlu menjaganya agar ikan tetap punya tempat hidup."],"Isi umum: pentingnya menjaga terumbu karang."],["lipat","Pelajari Lebih Dalam","help-circle",[["Kapan memakai skimming?","Saat memilih bacaan atau meninjau materi"],["Apa yang dilewati?","Contoh dan rincian kecil"]]]],"main":{"judul":"Pilih yang Tepat","pilihan":["Skimming","Scanning"],"soal":[["Mencari gambaran isi artikel",0],["Mencari tanggal Hari Bumi",1],["Melihat judul untuk memilih buku",0],["Mencari jumlah pohon pada teks",1]]}},{"tujuan":["Memahami konsep","Membedah contoh","Berlatih menerapkannya"],"blok":[["tabel","Contoh Nyata","table",["Kata dasar|Kata jadian|Contoh kalimat"],[["tebang","penebangan","Penebangan liar merusak hutan."],["hijau","penghijauan","Sekolah mengadakan penghijauan."],["cemar","pencemaran","Pencemaran sungai harus dicegah."]]],["langkah","Langkah-Langkah","list-ordered",["Temukan kata dasarnya.","Lihat huruf pertamanya.","Pilih bentuk imbuhan yang sesuai.","Periksa apakah huruf awal luluh.","Buat kalimat."]],["contoh","Teks Bacaan","book-open",["Pengelolaan sampah di sekolah kami dimulai dengan pemilahan.","Lalu dilakukan pengolahan daun menjadi kompos."],"Temukan: pengelolaan, pemilahan, pengolahan."],["lipat","Pelajari Lebih Dalam","help-circle",[["per-an juga ada","perusakan dan pelestarian berkaitan, tetapi perhatikan bentuk awalannya"],["Satu suku kata","cat menjadi pengecatan"]]]],"main":{"judul":"Pilih yang Tepat","pilihan":["Benar","Salah"],"soal":[["penanaman",0],["pencemaran",0],["pentebangan",1],["pengolahan",0]]}},{"tujuan":["Memahami konsep","Membedah contoh","Berlatih menerapkannya"],"blok":[["tabel","Contoh Nyata","table",["Jenis|Letak kalimat utama"],[["Deduktif","Awal paragraf"],["Induktif","Akhir paragraf"],["Campuran","Awal lalu ditegaskan di akhir"]]],["langkah","Langkah-Langkah","list-ordered",["Baca seluruh paragraf.","Tandai kalimat paling umum.","Cek apakah kalimat lain mendukungnya.","Ringkas menjadi ide pokok."]],["contoh","Teks Bacaan","book-open",["Botol bisa menjadi pot. Kardus bisa menjadi kotak pensil. Koran bisa menjadi kerajinan.","Jadi, barang bekas masih dapat dimanfaatkan."],"Induktif. Ide pokok: pemanfaatan barang bekas."],["lipat","Pelajari Lebih Dalam","help-circle",[["Ide pokok berbentuk kalimat?","Biasanya frasa singkat"],["Ciri kalimat penjelas","lebih khusus daripada kalimat utama"]]]],"main":{"judul":"Pilih yang Tepat","pilihan":["Kalimat utama","Kalimat penjelas"],"soal":[["Air sangat penting bagi kehidupan.",0],["Contohnya untuk minum dan mandi.",1],["Sampah menimbulkan banyak masalah.",0],["Salah satunya bau tidak sedap.",1]]}},{"tujuan":["Memahami konsep","Membedah contoh","Berlatih menerapkannya"],"blok":[["tabel","Contoh Nyata","table",["Paragraf|Ide pokok"],[["Matahari memanaskan air laut","Penguapan"],["Uap air mendingin","Pembentukan awan"],["Titik air jatuh","Hujan"]]],["langkah","Langkah-Langkah","list-ordered",["Baca teks dua kali.","Tandai ide pokok tiap paragraf.","Urutkan ide pokok.","Gabungkan dengan konjungsi.","Periksa lagi."]],["contoh","Teks Bacaan","book-open",["Matahari memanaskan laut hingga air menguap. Uap naik, mendingin, dan membentuk awan.","Jika titik air makin berat, turunlah hujan."],"Ringkasan: hujan terjadi lewat penguapan, pembentukan awan, lalu turunnya air."],["lipat","Pelajari Lebih Dalam","help-circle",[["Ciri ringkasan baik","singkat, urut, setia pada teks"],["Konjungsi urutan","mula-mula, kemudian, akhirnya"]]]],"main":{"judul":"Pilih yang Tepat","pilihan":["Boleh","Tidak boleh"],"soal":[["Memakai kalimat sendiri",0],["Menambah cerita karangan",1],["Menghapus contoh berulang",0],["Mengubah urutan proses",1]]}},{"tujuan":["Memahami konsep","Membedah contoh","Berlatih menerapkannya"],"blok":[["tabel","Contoh Nyata","table",["Konjungsi|Fungsi|Contoh"],[["karena","sebab","Ia membawa botol karena peduli."],["sehingga","akibat","Got bersih sehingga air lancar."],["sebab","sebab","Kami berhemat sebab air terbatas."]]],["langkah","Langkah-Langkah","list-ordered",["Tulis dua peristiwa.","Tentukan sebab dan akibat.","Pilih konjungsi.","Gabungkan.","Periksa tanda baca."]],["contoh","Teks Bacaan","book-open",["Karena udara makin panas, warga menanam pohon.","Halaman menjadi rindang sehingga anak-anak nyaman bermain."],"Perhatikan letak koma."],["lipat","Pelajari Lebih Dalam","help-circle",[["Posisi anak kalimat","boleh di depan atau di belakang induk"],["Koma sebelum sehingga","tidak perlu"]]]],"main":{"judul":"Pilih yang Tepat","pilihan":["Tepat","Kurang tepat"],"soal":[["Jalan banjir karena got tersumbat.",0],["Got tersumbat karena jalan banjir.",1],["Karena rajin disiram, tanaman segar.",0],["Kami hemat listrik sehingga kami peduli bumi karena.",1]]}},{"tujuan":["Memahami konsep","Membedah contoh","Berlatih menerapkannya"],"blok":[["tabel","Contoh Nyata","table",["Bagian|Pertanyaan penuntun"],[["Tesis","Apa pendapatku?"],["Argumentasi","Mengapa begitu?"],["Penegasan ulang","Apa simpulan dan ajakanku?"]]],["langkah","Langkah-Langkah","list-ordered",["Pilih topik.","Tulis tesis.","Tulis dua argumen dan faktanya.","Tulis penegasan ulang.","Sunting ejaan."]],["contoh","Teks Bacaan","book-open",["Menanam pohon di sekolah perlu dilakukan. Pohon memberi keteduhan dan menghasilkan oksigen.","Akarnya juga membantu air meresap. Jadi, ayo tanam dan rawat pohon."],"Kalimat pertama adalah tesis."],["lipat","Pelajari Lebih Dalam","help-circle",[["Fakta","dapat dibuktikan"],["Opini","pandangan yang bisa berbeda"]]]],"main":{"judul":"Pilih yang Tepat","pilihan":["Fakta","Opini"],"soal":[["Plastik sulit terurai.",0],["Taman sekolah kami paling indah.",1],["Pohon menghasilkan oksigen.",0],["Bersepeda itu paling seru.",1]]}},{"tujuan":["Memahami konsep","Membedah contoh","Berlatih menerapkannya"],"blok":[["tabel","Contoh Nyata","table",["3R|Arti|Contoh"],[["Reduce","mengurangi","Menolak sedotan plastik"],["Reuse","memakai ulang","Botol menjadi pot"],["Recycle","mendaur ulang","Kertas bekas menjadi kertas baru"]]],["langkah","Langkah-Langkah","list-ordered",["Pilih masalah.","Susun naskah.","Buat poster.","Berlatih.","Presentasikan dan terima masukan."]],["contoh","Teks Bacaan","book-open",["Teman-teman, bumi adalah rumah kita.","Kurangi sampah, hemat air, dan rawat tanaman. Ayo mulai dari sekarang!"],"Contoh naskah singkat dengan ajakan jelas."],["lipat","Pelajari Lebih Dalam","help-circle",[["Penilaian presentasi","isi, kelancaran, suara, sikap"],["Contoh slogan","Bumi bersih, hidup sehat"]]]],"main":{"judul":"Pilih yang Tepat","pilihan":["Sikap baik","Perlu diperbaiki"],"soal":[["Menatap pendengar",0],["Membaca sambil menunduk",1],["Suara jelas",0],["Berbicara terlalu cepat",1]]}}];
+const TOPIK=[{"judul":"Sebab-Akibat Masalah Lingkungan","ikon":"git-branch","kasus":"Kampung Rina banjir padahal hujan hanya dua jam. Selokannya penuh plastik.","tanya":[["Mengapa air meluap?","Plastik menyumbat selokan."],["Bagaimana jika dibiarkan?","Banjir berulang dan penyakit mudah menyebar."]],"poin":[["Sebab","Hal yang membuat peristiwa lain terjadi."],["Akibat","Hasil yang muncul karena suatu sebab."],["Rantai","Satu akibat bisa menjadi sebab berikutnya."]],"sorot":"Cari sebab dengan bertanya mengapa. Cari akibat dengan bertanya lalu apa yang terjadi.","jelajah":{"judul":"Klik setiap bagian untuk membedahnya","tipe":"teks","bagian":[["Hutan ditebang sembarangan.","Sebab awal."],["Akar penahan tanah berkurang.","Akibat pertama sekaligus sebab berikutnya."],["Air hujan sulit terserap.","Akibat lanjutan."],["Banjir dan longsor terjadi.","Akibat akhir."]]},"kartu":[["Penanda sebab","karena, sebab, disebabkan oleh"],["Penanda akibat","sehingga, akibatnya, maka"]]},{"judul":"Membaca Sekilas (Skimming)","ikon":"eye","kasus":"Dodi punya 2 menit untuk memilih artikel tentang laut.","tanya":[["Apa yang dilihat dulu?","Judul, subjudul, dan gambar."],["Haruskah semua kata dibaca?","Tidak. Cukup bagian penting."]],"poin":[["Skimming","Membaca cepat untuk tahu gambaran umum."],["Scanning","Membaca cepat untuk mencari satu informasi, misalnya angka."],["Kata kunci","Kata penting yang sering berulang."]],"sorot":"Skimming menjawab: teks ini secara umum tentang apa?","jelajah":{"judul":"Klik setiap bagian untuk membedahnya","tipe":"teks","bagian":[["Judul: Laut Kita Terancam","Memberi tahu topik."],["Kalimat awal: Sampah plastik makin banyak di laut.","Biasanya memuat gagasan utama."],["Rincian: Penyu dan ikan bisa menelannya.","Tidak perlu dihafal saat skimming."],["Kalimat akhir: Mari kurangi plastik.","Menunjukkan simpulan."]]},"kartu":[["Kapan memakai skimming?","Saat memilih bacaan atau meninjau materi"],["Apa yang dilewati?","Contoh dan rincian kecil"]]},{"judul":"Imbuhan pe-an","ikon":"puzzle","kasus":"Poster tertulis: Ayo tanam! Laporan tertulis: penanaman pohon.","tanya":[["Apa bedanya?","Tanam adalah tindakan, penanaman adalah prosesnya."],["Imbuhan apa yang dipakai?","pe-an, di sini berbentuk pen-an."]],"poin":[["Makna","Proses atau hal melakukan sesuatu."],["Bentuk","pe-an, pem-an, pen-an, peng-an, penge-an."],["Luluh","Huruf k, p, t, s awal kata dasar umumnya luluh."]],"sorot":"Imbuhan pe-an ditulis serangkai dengan kata dasarnya.","jelajah":{"judul":"Klik setiap bagian untuk membedahnya","tipe":"teks","bagian":[["pen + tanam + an","penanaman, huruf t luluh."],["pem + buang + an","pembuangan."],["peng + olah + an","pengolahan."],["peny + sapu + an","penyapuan, huruf s luluh."]]},"kartu":[["per-an juga ada","perusakan dan pelestarian berkaitan, tetapi perhatikan bentuk awalannya"],["Satu suku kata","cat menjadi pengecatan"]]},{"judul":"Kalimat Utama dan Ide Pokok","ikon":"target","kasus":"Sari membaca satu paragraf tetapi bingung menyebut intinya.","tanya":[["Bagaimana menemukan intinya?","Cari kalimat yang paling umum."],["Apa tugas kalimat lain?","Menjelaskan kalimat utama."]],"poin":[["Ide pokok","Pokok bahasan paragraf."],["Kalimat utama","Kalimat yang memuat ide pokok."],["Kalimat penjelas","Rincian, alasan, atau contoh."]],"sorot":"Deduktif: utama di awal. Induktif: utama di akhir.","jelajah":{"judul":"Klik setiap bagian untuk membedahnya","tipe":"teks","bagian":[["Pohon sangat bermanfaat.","Kalimat utama."],["Daunnya menghasilkan oksigen.","Penjelas."],["Akarnya menahan air.","Penjelas."],["Tajuknya memberi keteduhan.","Penjelas."]]},"kartu":[["Ide pokok berbentuk kalimat?","Biasanya frasa singkat"],["Ciri kalimat penjelas","lebih khusus daripada kalimat utama"]]},{"judul":"Ringkasan Teks Eksplanasi","ikon":"file-text","kasus":"Bima harus menceritakan teks panjang tentang hujan dalam 30 detik.","tanya":[["Apa yang dipertahankan?","Ide pokok tiap paragraf."],["Apa yang dibuang?","Contoh dan rincian berulang."]],"poin":[["Eksplanasi","Menjelaskan bagaimana dan mengapa sesuatu terjadi."],["Struktur","Pernyataan umum, urutan sebab-akibat, interpretasi."],["Ringkasan","Versi singkat dengan inti yang sama."]],"sorot":"Gunakan bahasamu sendiri dan jangan menambah pendapat.","jelajah":{"judul":"Klik setiap bagian untuk membedahnya","tipe":"teks","bagian":[["Banjir adalah meluapnya air ke daratan.","Pernyataan umum."],["Hujan deras membuat sungai penuh.","Urutan proses."],["Sampah menghambat aliran sehingga air meluap.","Sebab-akibat."],["Karena itu, kebersihan sungai penting.","Interpretasi."]]},"kartu":[["Ciri ringkasan baik","singkat, urut, setia pada teks"],["Konjungsi urutan","mula-mula, kemudian, akhirnya"]]},{"judul":"Kalimat Majemuk Bertingkat","ikon":"link","kasus":"Tulisan Ani: Sungai kotor. Warga membuang sampah.","tanya":[["Bagaimana menggabungkannya?","Sungai kotor karena warga membuang sampah."],["Kata hubung apa?","karena, penanda sebab."]],"poin":[["Induk kalimat","Bagian utama yang dapat berdiri sendiri."],["Anak kalimat","Bagian yang bergantung pada induk."],["Konjungsi","karena, sebab, sehingga, akibatnya."]],"sorot":"Jika anak kalimat karena di depan, beri tanda koma sebelum induk kalimat.","jelajah":{"judul":"Klik setiap bagian untuk membedahnya","tipe":"teks","bagian":[["Karena hutan gundul,","Anak kalimat (sebab)."],["tanah mudah longsor.","Induk kalimat (akibat)."],["Kami merawat taman","Induk kalimat."],["sehingga bunganya tumbuh subur.","Anak kalimat (akibat)."]]},"kartu":[["Posisi anak kalimat","boleh di depan atau di belakang induk"],["Koma sebelum sehingga","tidak perlu"]]},{"judul":"Teks Eksposisi","ikon":"layers","kasus":"Lala ingin kantin sekolah bebas plastik. Temannya bertanya mengapa.","tanya":[["Apa yang harus Lala siapkan?","Alasan dan fakta."],["Apakah cukup berkata pokoknya harus?","Tidak, perlu argumen."]],"poin":[["Tujuan","Menjelaskan pendapat agar pembaca paham."],["Struktur","Tesis, argumentasi, penegasan ulang."],["Bahasa","Fakta, opini, dan konjungsi sebab-akibat."]],"sorot":"Satu argumen kuat disertai fakta lebih meyakinkan daripada banyak seruan.","jelajah":{"judul":"Klik setiap bagian untuk membedahnya","tipe":"teks","bagian":[["Sekolah perlu mengurangi plastik sekali pakai.","Tesis."],["Plastik sulit terurai sehingga menumpuk.","Argumen 1."],["Sampah plastik dapat menyumbat selokan.","Argumen 2."],["Karena itu, mari membawa wadah sendiri.","Penegasan ulang."]]},"kartu":[["Fakta","dapat dibuktikan"],["Opini","pandangan yang bisa berbeda"]]},{"judul":"Kampanye Cinta Bumi dan Asesmen","ikon":"megaphone","kasus":"Kelasmu diberi 2 menit mengajak sekolah mencintai bumi.","tanya":[["Pesan apa yang dipilih?","Satu pesan jelas dan bisa dilakukan."],["Bagaimana agar didengar?","Suara jelas, kontak mata, dan contoh nyata."]],"poin":[["Isi","Masalah, alasan, solusi, ajakan."],["Media","Poster, slogan, atau benda peraga."],["Sikap","Percaya diri dan santun."]],"sorot":"Ajakan terbaik adalah yang kamu lakukan sendiri.","jelajah":{"judul":"Klik setiap bagian untuk membedahnya","tipe":"teks","bagian":[["Salam dan perkenalan","Pembuka."],["Sampah di sekolah makin banyak.","Masalah."],["Bawa botol dan kotak makan sendiri.","Solusi."],["Ayo mulai besok!","Ajakan."]]},"kartu":[["Penilaian presentasi","isi, kelancaran, suara, sikap"],["Contoh slogan","Bumi bersih, hidup sehat"]]}];
+const KUNCI = 'srl_bi5_bab7';
+let memori = { aktif:'', siswa:{} };
+function muat(){ try{ const d = JSON.parse(localStorage.getItem(KUNCI)); if(d && d.siswa) memori = d; }catch(e){} }
+function simpan(){ try{ localStorage.setItem(KUNCI, JSON.stringify(memori)); }catch(e){} }
+function data(){
+  const k = 'n_' + memori.aktif.toLowerCase();
+  if(!memori.siswa[k]) memori.siswa[k] = { nilai:{}, tahap:{} };
+  return memori.siswa[k];
 }
 
-function topik(i){
-  const t=T[i];let buka=0;
-  app.innerHTML=`<button id="back" class="btn kuning mb-3">← Kembali ke Daftar Topik</button>
-  <h2 class="text-2xl font-black mb-3">${i+1}. ${t.j}</h2>
-  <div class="grid grid-cols-3 gap-2 mb-4">${['Pengetahuan Awal','Materi','Kuis'].map((x,k)=>`<button class="btn tab" data-k="${k}">${k+1}. ${x}</button>`).join('')}</div>
-  <div id="isi"></div>`;
-  const tab=k=>{
-    buka=Math.max(buka,k);
-    app.querySelectorAll('.tab').forEach((b,x)=>{b.disabled=x>buka;b.className='btn tab '+(x===k?'utama':'bg-white')});
-    const isi=$('#isi');
-    if(k===0){
-      isi.innerHTML=`<div class="kartu"><i data-lucide="lightbulb" class="w-10 h-10 text-amber-500"></i><p class="text-xl my-3">${t.p[0]}</p>
-      <textarea class="w-full border rounded-2xl p-3" placeholder="Tulis dugaanmu..."></textarea>
-      <button id="lihat" class="btn kuning mt-3">Lihat Pembahasan</button>
-      <div id="bahas" class="hidden mt-3 p-4 rounded-2xl bg-emerald-100">${t.p[1]}<br><button id="lanjut" class="btn utama mt-3">Lanjut ke Materi</button></div></div>`;
-      $('#lihat').onclick=()=>$('#bahas').classList.remove('hidden');$('#lanjut').onclick=()=>tab(1);
-    }else if(k===1){
-      isi.innerHTML=`<div class="kartu"><div class="grid md:grid-cols-2 gap-4 items-center">${bumi}<div>${t.m.map((m,x)=>`<details class="bg-sky-50 rounded-2xl p-4 mb-2" ${x?'':'open'}><summary class="font-black cursor-pointer">🌿 Kunci ${x+1} (klik)</summary><p class="mt-2">${m}</p></details>`).join('')}</div></div>
-      <h3 class="font-black my-3">Contoh nyata: ketuk kartu untuk membaliknya</h3>
-      <div class="grid sm:grid-cols-3 gap-3">${t.d.slice(0,3).map(p=>`<button class="flip"><div><span>${p[0]}</span><span>${p[1]}</span></div></button>`).join('')}</div>
-      <button id="kuis" class="btn utama mt-4">Mulai Kuis 20 Soal</button></div>`;
-      isi.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
-      $('#kuis').onclick=()=>tab(2);
-    }else kuis(i);
-    ikon();
-  };
-  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(+b.dataset.k));
-  $('#back').onclick=beranda;tab(0);scrollTo(0,0);
+/* ===================== UTIL ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const acak = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function ikon(){ if(window.lucide) lucide.createIcons(); }
+function toast(icon, judul){ if(window.Swal) Swal.fire({ toast:true, position:'top', icon, title:judul, showConfirmButton:false, timer:1400 }); }
+function konfeti(){ if(!window.confetti) return; confetti({ particleCount:160, spread:90, origin:{y:.6} }); setTimeout(()=>confetti({ particleCount:90, spread:120, origin:{y:.4} }), 350); }
+
+/* ===================== LOGIN DAN NAVIGASI ===================== */
+let topikAktif = 0, tab = 0, kuis = {};
+
+function masuk(){
+  const nama = $('inputNama').value.trim().replace(/\s+/g,' ').slice(0,30);
+  if(nama.length < 2){
+    if(window.Swal) Swal.fire({ icon:'info', title:'Tulis namamu dulu', text:'Minimal 2 huruf ya.' });
+    $('inputNama').focus(); return;
+  }
+  memori.aktif = nama; const d = data(); d.nama = d.nama || nama; kuis = d.kuis || {}; simpan(); keBeranda();
+}
+function keluar(){
+  memori.aktif = ''; simpan(); kuis = {};
+  $('halAplikasi').classList.add('sembunyi'); $('halLogin').classList.remove('sembunyi');
+  $('inputNama').value = ''; daftarNama(); window.scrollTo(0,0);
+}
+/* Nama yang pernah belajar di perangkat ini: cukup diketuk, tidak perlu mengetik ulang */
+function daftarNama(){
+  const nama = Object.keys(memori.siswa).map(k => memori.siswa[k].nama || k.slice(2).replace(/\b\w/g, c => c.toUpperCase()));
+  $('daftarNama').innerHTML = nama.length ? '<p class="font-extrabold mt-5 mb-2">Lanjutkan belajar (nilai tersimpan):</p><div class="flex flex-wrap gap-2">' +
+    nama.map(n => `<button type="button" class="tombol putih kecil" data-nama="${esc(n)}" onclick="lanjutkan(this.dataset.nama)">👤 ${esc(n)}</button>`).join('') + '</div>' : '';
+  let bisa = true;
+  try{ localStorage.setItem('srl_tes','1'); localStorage.removeItem('srl_tes'); }catch(e){ bisa = false; }
+  $('peringatan').classList.toggle('sembunyi', bisa);
+}
+function lanjutkan(n){ $('inputNama').value = n; masuk(); }
+function simpanKuis(){ data().kuis = kuis; simpan(); }
+
+function layarAplikasi(){
+  $('halLogin').classList.add('sembunyi'); $('halAplikasi').classList.remove('sembunyi');
+  $('namaAtas').textContent = memori.aktif;
 }
 
-function kuis(i){
-  const S=soal(T[i]);let no=0,benar=0;
-  const tampil=()=>{
-    const s=S[no],isi=$('#isi');
-    isi.innerHTML=`<div class="kartu"><p class="font-bold">Soal ${no+1} dari 20</p>
-    <div class="h-3 bg-emerald-100 rounded-full my-2"><div class="h-3 bg-emerald-500 rounded-full" style="width:${(no+1)*5}%"></div></div>
-    <p class="text-xl font-black my-3">${s.q}</p>
-    <div class="grid gap-2">${s.o.map((o,x)=>`<button class="btn opsi border-2 border-emerald-200 text-left" data-x="${x}">${'ABCD'[x]}. ${o}</button>`).join('')}</div>
-    <div id="fb" class="mt-3" aria-live="polite"></div></div>`;
-    const ops=isi.querySelectorAll('.opsi');
-    ops.forEach(b=>b.onclick=()=>{
-      const ok=s.o[b.dataset.x]===s.benar;if(ok)benar++;
-      ops.forEach(x=>{x.onclick=null;if(s.o[x.dataset.x]===s.benar)x.classList.add('bg-green-200')});
-      if(!ok)b.classList.add('bg-red-200');
-      $('#fb').innerHTML=`<p class="p-4 rounded-2xl ${ok?'bg-green-100':'bg-red-100'}"><b>${ok?'✅ Benar!':'❌ Belum tepat.'}</b> ${s.why}</p>
-      <button id="next" class="btn utama mt-3">${no<19?'Soal Berikutnya':'Lihat Hasil'}</button>`;
-      $('#next').onclick=()=>{++no<20?tampil():hasil()};
-    });
-  };
-  const hasil=()=>{
-    const skor=benar*5,n=nilai();n[i]=Math.max(skor,n[i]||0);simpan('srl7_'+nama.toLowerCase(),n);
-    $('#isi').innerHTML=`<div class="kartu text-center"><p class="text-6xl font-black text-emerald-600">${skor}</p>
-    <p class="my-3">Benar: ${benar} · Salah: ${20-benar}<br>Nilai tertinggi: ${n[i]}</p>
-    <button id="ulang" class="btn kuning">Ulangi Kuis</button> <button id="daftar" class="btn utama">Kembali ke Daftar Topik</button></div>`;
-    $('#ulang').onclick=()=>kuis(i);$('#daftar').onclick=beranda;
-    if(skor>=75&&window.confetti)confetti({particleCount:180,spread:90});
-    if(window.Swal)Swal.fire({title:skor>=75?'Hebat!':'Ayo coba lagi!',text:'Nilaimu '+skor,icon:skor>=75?'success':'info',heightAuto:false});
-  };
-  tampil();
+function keBeranda(){
+  layarAplikasi();
+  $('tombolKembali').classList.add('sembunyi');
+  const d = data();
+  const nilai = TOPIK.map((t,i)=>d.nilai[i]);
+  const sudah = nilai.filter(v=>v!==undefined);
+  const rata = sudah.length ? Math.round(sudah.reduce((a,b)=>a+b,0)/sudah.length) : 0;
+  const tuntas = sudah.filter(v=>v>=75).length;
+  const rekap = TOPIK.map((t,i)=>{
+    const v = d.nilai[i];
+    const lencana = v===undefined ? '<span class="lencana abu">Belum</span>' : `<span class="lencana ${v>=75?'hijau':'kuning'}">${v}</span>`;
+    return `<button type="button" class="baris-rekap" onclick="bukaTopik(${i})"><span>${i+1}. ${esc(t.judul)}</span>${lencana}</button>`;
+  }).join('');
+  const kartu = TOPIK.map((t,i)=>{
+    const v = d.nilai[i];
+    return `<button type="button" class="kartu kartu-topik" onclick="bukaTopik(${i})">
+      <span class="bulat warna${i%4}"><i data-lucide="${t.ikon}"></i></span>
+      <span class="text-xs font-extrabold text-teal-700">TOPIK ${i+1}</span>
+      <span class="font-extrabold text-lg leading-snug">${esc(t.judul)}</span>
+      <span class="mt-auto text-sm font-bold ${v===undefined?'text-slate-500':'text-emerald-700'}">${v===undefined?'Mulai belajar →':'Nilai terbaik: '+v}</span>
+    </button>`;
+  }).join('');
+  $('isi').innerHTML = `
+    <section class="sapaan">
+      <div><p class="font-bold opacity-90">Halo,</p><h1 class="text-3xl font-black break-words">${esc(memori.aktif)}! 👋</h1>
+      <p class="mt-1">Ayo jelajahi Bab 7: Sayangi Bumi.</p></div>
+      <div class="statistik">
+        <div><b>${sudah.length}/8</b><span>Dikerjakan</span></div>
+        <div><b>${tuntas}</b><span>Tuntas (≥75)</span></div>
+        <div><b>${rata}</b><span>Rata-rata</span></div>
+      </div>
+    </section>
+    <section class="kartu"><h2 class="judul-bagian"><i data-lucide="bar-chart-3"></i> Rekap Nilai</h2>
+      <div class="grid gap-2 md:grid-cols-2">${rekap}</div></section>
+    <h2 class="judul-bagian"><i data-lucide="book-open"></i> Pilih Topik</h2>
+    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">${kartu}</section>`;
+  ikon(); window.scrollTo(0,0);
 }
-nama?beranda():login();
+
+function bukaTopik(i){ topikAktif = i; tab = 0; layarAplikasi(); $('tombolKembali').classList.remove('sembunyi'); gambarTopik(); }
+function keTab(n){ tab = n; gambarTopik(); }
+
+function gambarTopik(){
+  const t = TOPIK[topikAktif];
+  const nama = ['Pengetahuan Awal','Materi Interaktif','Kuis 20 Soal'];
+  const tahap = data().tahap[topikAktif] || {};
+  const selesai = [tahap.awal, tahap.materi, data().nilai[topikAktif]!==undefined];
+  $('isi').innerHTML = `
+    <section class="kepala-topik">
+      <span class="bulat besar warna${topikAktif%4}"><i data-lucide="${t.ikon}"></i></span>
+      <div><p class="text-sm font-extrabold text-teal-700">TOPIK ${topikAktif+1} dari 8</p><h1 class="text-2xl font-black leading-tight">${esc(t.judul)}</h1></div>
+    </section>
+    <nav class="stepper">${nama.map((n,k)=>`<button type="button" class="${k===tab?'aktif':''}" onclick="keTab(${k})"><span class="nomor">${selesai[k]?'✓':k+1}</span><span>${n}</span></button>`).join('')}</nav>
+    <div id="isiTab" class="space-y-4"></div>`;
+  [gambarAwal, gambarMateri, gambarKuis][tab](t);
+  ikon(); window.scrollTo(0,0);
+}
+
+/* ===================== TAHAP 1 ===================== */
+function tandai(k){ const d = data(); d.tahap[topikAktif] = d.tahap[topikAktif] || {}; d.tahap[topikAktif][k] = true; simpan(); }
+
+function gambarAwal(t){
+  $('isiTab').innerHTML = `
+    <div class="kartu kasus"><h2 class="judul-bagian"><i data-lucide="search"></i> Studi Kasus</h2><p class="text-lg">${esc(t.kasus)}</p></div>
+    <div class="susun">${t.tanya.map((q,i)=>`<div class="kartu">
+      <p class="font-extrabold text-lg">💡 Pemantik ${i+1}: ${esc(q[0])}</p>
+      <textarea class="masukan mt-3" rows="2" placeholder="Tulis dugaanmu di sini (tidak dinilai)"></textarea>
+      <button type="button" class="tombol toska mt-3" onclick="bukaJawab(${i})">Lihat Pembahasan / Temukan Jawabannya</button>
+      <div id="jawab${i}" class="sorot sembunyi mt-3">${esc(q[1])}</div></div>`).join('')}</div>
+    <button type="button" class="tombol merah w-full" onclick="keTab(1)">Lanjut ke Materi →</button>`;
+}
+function bukaJawab(i){ $('jawab'+i).classList.remove('sembunyi'); tandai('awal'); }
+
+/* ===================== TAHAP 2 ===================== */
+const judulBlok = (ik, j) => `<h2 class="judul-bagian"><i data-lucide="${ik}"></i> ${esc(j)}</h2>`;
+function blokHtml(b){
+  const [tipe, j, ik, isi, lain] = b;
+  let h = '';
+  if(tipe==='tabel') h = `<div class="gulung"><table class="tabel"><thead><tr>${isi.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${lain.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(tipe==='langkah') h = `<ol class="langkah">${isi.map((x,i)=>`<li><span class="angka warna${i%4}">${i+1}</span><span>${esc(x)}</span></li>`).join('')}</ol>`;
+  if(tipe==='galeri') h = `<div class="galeri">${isi.map((x,i)=>`<div class="ubin warna${i%4}"><i data-lucide="${x[0]}"></i><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join('')}</div>`;
+  if(tipe==='contoh') h = `<div class="lembar bacaan">${isi.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div class="sorot mt-3">🔎 ${esc(lain)}</div>`;
+  if(tipe==='lipat') h = `<div class="lipat">${isi.map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}</div>`;
+  return `<div class="kartu">${judulBlok(ik,j)}${h}</div>`;
+}
+
+/* Permainan singkat */
+let main = { no:0, skor:0, pilih:null };
+function gambarMain(){
+  const m = MATERI[topikAktif].main, el = $('arena');
+  if(!el) return;
+  if(main.no >= m.soal.length){
+    el.innerHTML = `<div class="tengah"><p class="text-5xl">🏅</p><p class="text-2xl font-black">${main.skor} dari ${m.soal.length} benar</p><button type="button" class="tombol toska" onclick="mulaiMain()">Main Lagi</button></div>`;
+    return;
+  }
+  const s = m.soal[main.no], sudah = main.pilih !== null;
+  el.innerHTML = `<p class="font-extrabold text-teal-700">Tantangan ${main.no+1} dari ${m.soal.length} • Benar: ${main.skor}</p>
+    <p class="papan-soal">${esc(s[0])}</p>
+    <div class="pilihan">${m.pilihan.map((p,i)=>`<button type="button" class="opsi justify-center ${sudah?(i===s[1]?'benar':i===main.pilih?'salah':'redup'):''}" ${sudah?'disabled':''} onclick="tebak(${i})">${esc(p)}</button>`).join('')}</div>
+    ${sudah?`<button type="button" class="tombol toska w-full mt-3" onclick="majuMain()">${main.pilih===s[1]?'🎉 Tepat! ':'Jawabannya: '+esc(m.pilihan[s[1]])+'. '}Lanjut →</button>`:''}`;
+}
+function mulaiMain(){ main = { no:0, skor:0, pilih:null }; gambarMain(); }
+function tebak(i){ if(main.pilih!==null) return; main.pilih = i; if(i===MATERI[topikAktif].main.soal[main.no][1]) main.skor++; gambarMain(); }
+function majuMain(){ main.no++; main.pilih = null; gambarMain(); }
+
+/* Contoh surat resmi dan tidak resmi (Topik 8) */
+const BAGIAN_SURAT = [
+  'KOP SURAT: nama dan alamat lembaga pengirim. Surat pribadi tidak memakainya.',
+  'NOMOR, LAMPIRAN, HAL: identitas surat. Tanda (-) berarti tidak ada lampiran.',
+  'ALAMAT TUJUAN: menunjukkan siapa penerima surat.',
+  'SALAM PEMBUKA: sapaan resmi dan santun.',
+  'ISI: alasan mengundang, lalu hari, waktu, tempat, dan acara.',
+  'PENUTUP: harapan dan ucapan terima kasih.',
+  'BAGIAN PENGESAHAN: tempat dan tanggal, jabatan, tanda tangan, stempel, nama, dan NIP.'
+];
+function bagianSurat(i, el){
+  el.closest('.surat').querySelectorAll('.blok').forEach(b=>b.classList.remove('dipilih'));
+  el.classList.add('dipilih'); $('infoSurat').textContent = BAGIAN_SURAT[i];
+}
+function suratHtml(){
+  const b = (i, isi, kelas='') => `<button type="button" class="blok ${kelas}" onclick="bagianSurat(${i},this)">${isi}</button>`;
+  const baris = x => `<span class="rinci">${x.map(r=>`<span>${r[0]}</span><span>:</span><span>${r[1]}</span>`).join('')}</span>`;
+  return `<div class="susun surat-dua">
+  <div class="kartu">${judulBlok('mail','Contoh Surat Resmi (klik setiap bagian)')}
+    <div class="surat">
+      ${b(0,'<span class="kop-besar">PEMERINTAH KABUPATEN TUBAN</span><span class="kop-besar">DINAS PENDIDIKAN</span><span class="kop-sekolah">SD NEGERI 1 HARAPAN JAYA</span><span class="kop-kecil">Jl. Pahlawan No. 15, Tuban, Jawa Timur 62311</span><span class="kop-kecil">Telepon: (0356) 123456 | Email: sdn1harapanjaya@sch.id</span>','kop')}
+      ${b(1,baris([['Nomor','421/048/SDN.1/XII/2026'],['Lampiran','-'],['Hal','<b>Undangan Pengambilan Rapor Semester Ganjil</b>']]))}
+      ${b(2,'Yth. Bapak/Ibu Wali Murid Kelas V<br>SD Negeri 1 Harapan Jaya<br>di tempat')}
+      ${b(3,'Dengan hormat,')}
+      ${b(4,'<span class="paragraf">Sehubungan dengan berakhirnya kegiatan belajar mengajar Semester Ganjil Tahun Ajaran 2026/2027, kami mengundang Bapak/Ibu untuk hadir pada:</span>'+baris([['Hari, tanggal','Sabtu, 2 Januari 2027'],['Waktu','08.00 WIB s.d. selesai'],['Tempat','Ruang Kelas V SD Negeri 1 Harapan Jaya'],['Acara','Pembagian Rapor dan Evaluasi Belajar Siswa']]))}
+      ${b(5,'<span class="paragraf">Mengingat pentingnya acara ini, kami mohon Bapak/Ibu hadir tepat waktu. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</span>')}
+      ${b(6,'<span>Tuban, 27 Desember 2026</span><span>Kepala Sekolah,</span><span class="ttd">(ttd + stempel)</span><b><u>Drs. Budi Santoso, M.Pd.</u></b><span>NIP 19720510 199803 1 004</span>','pengesahan')}
+    </div>
+    <div id="infoSurat" class="sorot mt-3" aria-live="polite">👆 Klik bagian surat untuk mengetahui fungsinya.</div>
+    <p class="text-sm text-slate-500 mt-2">Contoh untuk latihan belajar.</p>
+  </div>
+  <div class="kartu">${judulBlok('send','Contoh Surat Tidak Resmi')}
+    <div class="surat pribadi">
+      <p class="kanan">Tuban, 27 Desember 2026</p>
+      <p>Untuk sahabatku, Dayu,</p>
+      <p>Halo, Dayu! Apa kabar? Semoga kamu sehat selalu.</p>
+      <p>Sabtu, 9 Januari nanti, aku mau mengajakmu melihat Museum Mini di kelasku. Acaranya mulai pukul 09.00. Ada wayang dan batik, lo!</p>
+      <p>Datang, ya. Aku tunggu di depan gerbang sekolah.</p>
+      <p class="kanan">Salam hangat,<br><br>Lani</p>
+    </div>
+    <div class="sorot mt-3">🔎 Tanpa kop dan nomor surat. Bahasanya akrab, tetapi tetap sopan.</div>
+    <div class="gulung mt-3"><table class="tabel"><thead><tr><th>Bagian</th><th>Resmi</th><th>Tidak resmi</th></tr></thead><tbody>
+      <tr><td>Kop surat</td><td>ada</td><td>tidak ada</td></tr><tr><td>Nomor dan hal</td><td>ada</td><td>tidak ada</td></tr>
+      <tr><td>Bahasa</td><td>baku</td><td>santai</td></tr><tr><td>Penutup</td><td>jabatan, tanda tangan</td><td>salam dan nama</td></tr></tbody></table></div>
+  </div></div>`;
+}
+
+function gambarMateri(t){
+  tandai('materi');
+  const m = MATERI[topikAktif];
+  const b = m.blok.map(blokHtml);
+  const susun = (...x) => `<div class="susun">${x.join('')}</div>`;
+  let jelajah = '';
+  if(t.jelajah){
+    const j = t.jelajah;
+    jelajah = `<div class="kartu">${judulBlok('mouse-pointer-click', j.judul)}
+      <div class="jelajah ${j.tipe}">${j.tipe==='peta'?petaSvg():''}${j.bagian.map((x,i)=>`<button type="button" class="bagian" onclick="jelaskan(${i},this)">${j.tipe==='peta'?'📍 ':''}${esc(x[0])}</button>`).join('')}</div>
+      <div id="penjelasan" class="sorot mt-3" aria-live="polite">👆 Klik salah satu bagian di atas.</div></div>`;
+  }
+  const permainan = `<div class="kartu arena-kartu">${judulBlok('gamepad-2','Permainan: '+m.main.judul)}<div id="arena"></div></div>`;
+  const alat = [jelajah, t.denah?denahHtml():'', t.konverter?konverterHtml():''].filter(Boolean);
+  $('isiTab').innerHTML = `
+    <div class="tujuan"><b>🎯 Tujuan belajar:</b>${m.tujuan.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+    <div class="susun tiga">${t.poin.map((p,i)=>`<div class="kartu"><span class="angka warna${i%4}">${i+1}</span><h3 class="font-extrabold text-lg mt-2">${esc(p[0])}</h3><p class="mt-1">${esc(p[1])}</p></div>`).join('')}</div>
+    <div class="sorot besar"><i data-lucide="lightbulb"></i><p>${esc(t.sorot)}</p></div>
+    ${false?suratHtml():''}
+    ${susun(b[0], b[1])}
+    ${alat.length?susun(...alat):''}
+    ${t.studio?studioHtml():''}
+    ${t.proyek?proyekHtml():''}
+    ${susun(b[2], b[3])}
+    ${susun(permainan, `<div class="kartu">${judulBlok('repeat','Kartu Bolak-Balik')}<div class="deret-balik">${t.kartu.map(k=>`<button type="button" class="balik" onclick="this.classList.toggle('terbuka')"><span class="dalam"><span class="depan">${esc(k[0])}<small>Klik untuk membalik</small></span><span class="belakang">${esc(k[1])}</span></span></button>`).join('')}</div></div>`)}
+    <button type="button" class="tombol merah w-full" onclick="keTab(2)">Lanjut ke Kuis →</button>`;
+  mulaiMain();
+  if(t.studio) buatPengumuman();
+}
+function jelaskan(i, el){
+  el.parentNode.querySelectorAll('.bagian').forEach(b=>b.classList.remove('dipilih'));
+  el.classList.add('dipilih');
+  $('penjelasan').textContent = TOPIK[topikAktif].jelajah.bagian[i][1];
+}
+function petaSvg(){
+  return `<svg class="peta-svg" viewBox="0 0 600 190" aria-hidden="true"><rect width="600" height="190" rx="16" fill="#e0f2fe"/><g fill="#86c98f" stroke="#3f8f5a" stroke-width="2"><path d="M30 35l45 12 70 75-12 24-48-38z"/><path d="M160 152l110 8 50 14-20 8-138-18z"/><path d="M215 55l48-28 45 16 6 48-40 38-52-24z"/><path d="M345 62l28-8-8 30 38-6-32 22 22 40-18 6-18-36-8 38-14-4 10-46z"/><path d="M470 80l36-14 20 18 48 14v62l-42-16-34-28-26-10z"/></g><text x="300" y="20" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">NUSANTARA</text></svg>`;
+}
+
+/* Denah interaktif */
+const RUANG = [
+  [20,20,170,80,'#fde68a','Ruang Arca','Barat laut. Berisi arca batu dan perunggu.'],
+  [200,20,170,80,'#bfdbfe','Ruang Wayang','Timur laut. Berisi wayang kulit dan wayang golek.'],
+  [20,110,170,80,'#bbf7d0','Ruang Kain','Di selatan Ruang Arca. Berisi batik dan tenun.'],
+  [200,110,170,80,'#fecaca','Perpustakaan','Di selatan Ruang Wayang.'],
+  [105,200,180,50,'#e9d5ff','Loket','Paling selatan, dekat pintu masuk. Beli tiket di sini.']
+];
+function denahHtml(){
+  return `<div class="kartu"><h2 class="judul-bagian"><i data-lucide="map-pinned"></i> Klik ruang pada denah</h2>
+  <svg viewBox="0 0 440 260" class="denah-svg">${RUANG.map((r,i)=>`<g class="ruang" tabindex="0" onclick="ruang(${i})" onkeydown="if(event.key==='Enter')ruang(${i})"><rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="10" fill="${r[4]}" stroke="#334155" stroke-width="2"/><text x="${r[0]+r[2]/2}" y="${r[1]+r[3]/2+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">${r[5]}</text></g>`).join('')}
+  <g transform="translate(408 50)"><circle r="24" fill="#fff" stroke="#0f766e" stroke-width="2"/><path d="M0 -18L7 4L0 0L-7 4Z" fill="#dc2626"/><text y="18" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">U</text></g></svg>
+  <div id="infoRuang" class="sorot mt-3">👆 Klik sebuah ruang. Arah utara (U) ada di atas.</div></div>`;
+}
+function ruang(i){ $('infoRuang').textContent = RUANG[i][5] + ': ' + RUANG[i][6]; }
+
+/* Konverter angka ke huruf */
+function terbilang(n){
+  const s = ['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+  if(n<12) return s[n];
+  if(n<20) return s[n-10]+' belas';
+  if(n<100) return s[Math.floor(n/10)]+' puluh'+(n%10?' '+s[n%10]:'');
+  if(n<200) return 'seratus'+(n%100?' '+terbilang(n%100):'');
+  if(n<1000) return s[Math.floor(n/100)]+' ratus'+(n%100?' '+terbilang(n%100):'');
+  if(n<2000) return 'seribu'+(n%1000?' '+terbilang(n%1000):'');
+  if(n<1000000) return terbilang(Math.floor(n/1000))+' ribu'+(n%1000?' '+terbilang(n%1000):'');
+  return 'satu juta';
+}
+function konverterHtml(){
+  return `<div class="kartu"><h2 class="judul-bagian"><i data-lucide="calculator"></i> Mesin Pembaca Bilangan</h2>
+  <label for="angka" class="font-bold">Ketik angka 0 sampai 1.000.000</label>
+  <input id="angka" class="masukan mt-2" inputmode="numeric" maxlength="9" oninput="ubahAngka()" placeholder="Contoh: 1945">
+  <div id="hasilAngka" class="sorot mt-3">Hasilnya muncul di sini.</div></div>`;
+}
+function ubahAngka(){
+  const mentah = $('angka').value.replace(/\D/g,'');
+  const n = Number(mentah);
+  $('hasilAngka').textContent = mentah==='' ? 'Hasilnya muncul di sini.' : n>1000000 ? 'Angkanya terlalu besar.' : `Angka: ${n.toLocaleString('id-ID')}  •  Huruf: ${terbilang(n)}`;
+}
+
+/* Studio pengumuman */
+function studioHtml(){
+  const isian = [['sKegiatan','Kegiatan','kerja bakti'],['sSasaran','Sasaran','siswa kelas V'],['sWaktu','Hari dan waktu','Sabtu pukul 07.00'],['sTempat','Tempat','halaman sekolah'],['sNama','Nama pembuat','Ketua Kelas']];
+  return `<div class="kartu"><h2 class="judul-bagian"><i data-lucide="pen-tool"></i> Studio Pengumuman</h2>
+  <div class="grid gap-4 md:grid-cols-2"><div class="space-y-2">${isian.map(x=>`<label class="block font-bold">${x[1]}<input id="${x[0]}" class="masukan" maxlength="60" value="${x[2]}" oninput="buatPengumuman()"></label>`).join('')}
+  <div class="flex gap-2 pt-2"><button type="button" id="bResmi" class="tombol toska" onclick="gaya(true)">Resmi</button><button type="button" id="bSantai" class="tombol putih" onclick="gaya(false)">Tidak Resmi</button></div></div>
+  <div id="pratinjau" class="lembar"></div></div></div>`;
+}
+let resmi = true;
+function gaya(v){ resmi = v; $('bResmi').className = 'tombol '+(v?'toska':'putih'); $('bSantai').className = 'tombol '+(v?'putih':'toska'); buatPengumuman(); }
+function buatPengumuman(){
+  if(!$('pratinjau')) return;
+  $('bResmi').className = 'tombol '+(resmi?'toska':'putih'); $('bSantai').className = 'tombol '+(resmi?'putih':'toska');
+  const v = id => esc($(id).value.trim() || '....');
+  $('pratinjau').innerHTML = resmi
+    ? `<h3 class="text-center font-black">PENGUMUMAN</h3><p>Dengan hormat,</p><p>Diberitahukan kepada ${v('sSasaran')} bahwa kegiatan ${v('sKegiatan')} akan dilaksanakan pada:</p><p>hari, waktu : ${v('sWaktu')}<br>tempat : ${v('sTempat')}</p><p>Atas perhatiannya, kami ucapkan terima kasih.</p><p class="text-right">${v('sNama')}</p>`
+    : `<h3 class="text-center font-black">📣 INFO SERU!</h3><p>Halo, teman-teman!</p><p>Ayo ikut ${v('sKegiatan')}, khusus ${v('sSasaran')}.</p><p>Kita kumpul ${v('sWaktu')} di ${v('sTempat')}. Jangan sampai telat, ya!</p><p class="text-right">Salam, ${v('sNama')}</p>`;
+}
+
+/* Proyek Museum Mini */
+function proyekHtml(){
+  const tugas = ['Menentukan tema','Membagi tugas kelompok','Meminta izin membawa benda','Menulis kartu keterangan','Membuat denah pameran','Membuat pengumuman','Latihan menjadi pemandu','Refleksi dan mengembalikan benda'];
+  const cek = data().cek || [];
+  const label = [['lNama','Nama koleksi','Angklung'],['lAsal','Asal daerah','Jawa Barat'],['lBahan','Bahan','bambu'],['lGuna','Kegunaan','alat musik']];
+  return `<div class="kartu"><h2 class="judul-bagian"><i data-lucide="list-checks"></i> Daftar Kerja Proyek</h2>
+  <div class="grid gap-2 sm:grid-cols-2">${tugas.map((x,i)=>`<label class="cek"><input type="checkbox" ${cek[i]?'checked':''} onchange="centang(${i},this.checked)"><span>${x}</span></label>`).join('')}</div></div>
+  <div class="kartu"><h2 class="judul-bagian"><i data-lucide="tag"></i> Buat Kartu Koleksi</h2>
+  <div class="grid gap-4 md:grid-cols-2"><div class="space-y-2">${label.map(x=>`<label class="block font-bold">${x[1]}<input id="${x[0]}" class="masukan" maxlength="40" value="${x[2]}" oninput="kartuKoleksi()"></label>`).join('')}</div>
+  <div class="lembar label-koleksi"><h3 id="kNama" class="text-2xl font-black">Angklung</h3><p>Asal: <b id="kAsal">Jawa Barat</b></p><p>Bahan: <b id="kBahan">bambu</b></p><p>Kegunaan: <b id="kGuna">alat musik</b></p></div></div></div>`;
+}
+function centang(i,v){ const d = data(); d.cek = d.cek || []; d.cek[i] = v; simpan(); if(v) toast('success','Satu tugas selesai!'); }
+function kartuKoleksi(){ ['Nama','Asal','Bahan','Guna'].forEach(k=>{ $('k'+k).textContent = $('l'+k).value || '....'; }); }
+
+/* ===================== TAHAP 3: KUIS ===================== */
+function kuisBaru(i){
+  kuis[i] = { no:0, benar:0, selesai:false, soal: BANK[i].map(q=>({ t:q[0], opsi:acak(q.slice(1,5)), kunci:q[1], info:q[5], pilih:null })) };
+  simpanKuis();
+}
+function gambarKuis(){
+  if(!kuis[topikAktif]) kuisBaru(topikAktif);
+  const k = kuis[topikAktif];
+  if(k.selesai) return gambarHasil(k);
+  const s = k.soal[k.no], n = k.soal.length, dijawab = s.pilih !== null;
+  const opsi = s.opsi.map((o,i)=>{
+    let kelas = '', tanda = 'ABCD'[i];
+    if(dijawab){
+      if(o===s.kunci){ kelas='benar'; tanda='✓'; }
+      else if(o===s.pilih){ kelas='salah'; tanda='✗'; }
+      else kelas='redup';
+    }
+    return `<button type="button" class="opsi ${kelas}" ${dijawab?'disabled':''} onclick="pilih(${i})"><span class="huruf">${tanda}</span><span>${esc(o)}</span></button>`;
+  }).join('');
+  const tepat = s.pilih === s.kunci;
+  $('isiTab').innerHTML = `<div class="kartu">
+    <div class="flex justify-between font-extrabold text-teal-700"><span>Soal ${k.no+1} dari ${n}</span><span>Benar: ${k.benar}</span></div>
+    <div class="bar"><div style="width:${(k.no+(dijawab?1:0))/n*100}%"></div></div>
+    <p class="text-xl font-extrabold my-4">${esc(s.t)}</p>
+    <div class="grid gap-3 md:grid-cols-2">${opsi}</div>
+    ${dijawab?`<div class="umpan ${tepat?'benar':'salah'}" role="status"><b>${tepat?'🎉 Benar!':'🤔 Belum tepat.'}</b>${tepat?'':` <span>Jawaban benar: <b>${esc(s.kunci)}</b>.</span>`}<p>${esc(s.info)}</p></div>
+    <button type="button" id="tombolLanjut" class="tombol toska w-full mt-3" onclick="lanjut()">${k.no+1<n?'Soal Berikutnya →':'Lihat Hasil Nilai 🏁'}</button>`:''}</div>`;
+}
+function pilih(i){
+  const k = kuis[topikAktif], s = k.soal[k.no];
+  if(s.pilih !== null) return;
+  s.pilih = s.opsi[i];
+  const tepat = s.pilih === s.kunci;
+  if(tepat) k.benar++;
+  simpanKuis();
+  gambarKuis(); toast(tepat?'success':'error', tepat?'Benar!':'Belum tepat');
+  const b = $('tombolLanjut'); if(b) b.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+function lanjut(){
+  const k = kuis[topikAktif];
+  if(k.no + 1 < k.soal.length){ k.no++; simpanKuis(); gambarKuis(); window.scrollTo(0,0); return; }
+  k.selesai = true;
+  const skor = Math.round(k.benar / k.soal.length * 100);
+  const d = data();
+  k.baru = d.nilai[topikAktif] === undefined || skor > d.nilai[topikAktif];
+  if(k.baru) d.nilai[topikAktif] = skor;
+  simpanKuis(); gambarTopik();
+  if(skor >= 75) konfeti();
+  if(window.Swal) Swal.fire({ icon: skor>=75?'success':'info', title: skor>=75?'Hebat!':'Tetap semangat!', text:'Nilaimu '+skor, confirmButtonText:'Oke', confirmButtonColor:'#0f766e' });
+}
+function gambarHasil(k){
+  const n = k.soal.length, skor = Math.round(k.benar/n*100);
+  $('isiTab').innerHTML = `<div class="kartu text-center">
+    <p class="font-extrabold text-teal-700">HASIL KUIS</p>
+    <div class="skor ${skor>=75?'lulus':''}">${skor}</div>
+    <p class="text-lg">Benar <b class="text-emerald-700">${k.benar}</b> &nbsp;•&nbsp; Salah <b class="text-red-700">${n-k.benar}</b></p>
+    <p class="mt-2">${skor>=75?'🌟 Kamu sudah tuntas. Pertahankan!':'💪 Pelajari lagi materinya, lalu coba ulang.'}</p>
+    <p class="text-sm text-slate-600 mt-1">Nilai tertinggi: ${data().nilai[topikAktif]}</p>
+    <div class="flex flex-wrap justify-center gap-3 mt-4">
+      <button type="button" class="tombol merah" onclick="ulangi()">🔁 Ulangi Kuis</button>
+      <button type="button" class="tombol toska" onclick="keBeranda()">Kembali ke Daftar Topik</button></div></div>`;
+}
+function ulangi(){ kuisBaru(topikAktif); gambarTopik(); }
+
+/* ===================== MULAI ===================== */
+muat();
+daftarNama();
+$('logoAtas').src = $('logoLogin').src;
+$('inputNama').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); masuk(); } });
+/* Setiap link dibuka lagi, selalu mulai dari halaman awal. Nilai tetap tersimpan per nama. */
+window.addEventListener('pageshow', e => { if(e.persisted){ if(window.Swal) Swal.close(); keluar(); } });
+ikon();
+
 </script>
 </body>
 </html>
